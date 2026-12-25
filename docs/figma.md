@@ -4,6 +4,8 @@
 
 ## Установка
 
+Откройте `Figazu-Install.pdf` в архиве плагина или посмотрите [три шага с иллюстрациями](https://github.com/Promobaf/Figazu/blob/main/docs/install/Figma.png). В `Figazu-Install.html` можно переключаться между инструкциями для плагина и браузеров.
+
 1. Распакуйте архив в постоянную папку.
 2. Откройте файл в **Figma Desktop**. В меню выберите **Plugins → Development → Import plugin from manifest…** и укажите `manifest.json` из этой папки.
 3. Запустите **Plugins → Development → Figazu**. Введите номер задачи, например `1012259`, и нажмите **Импортировать задачу**. Можно также вставить полную ссылку.

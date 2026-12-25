@@ -4,6 +4,8 @@
   "scripts": {
     "build": "node source/build.mjs",
     "build:browsers": "node extension/tools/build-browsers.mjs",
+    "build:guides": "node extension/tools/render-guides.mjs",
+    "build:release": "npm run build && npm run build:guides && node extension/tools/build-browsers.mjs dist --with-pdf && node extension/tools/package-firefox.mjs dist --with-pdf && node extension/tools/package-release.mjs",
     "test:packages": "node --test extension/tests/signing.mjs"
   },
   "devDependencies": {

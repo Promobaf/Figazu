@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { unzipSync } from '../vendor/figma.js';
+import { guide, platforms } from '../tools/guide.mjs';
 
 const decode = bytes => Buffer.from(bytes).toString('utf8');
 const kit = unzipSync(await readFile('dist/Figazu-Signing.zip'));
@@ -31,7 +32,7 @@ test('Mac kit includes the exact Safari resources, LF scripts and no generated p
   for (const [path, content] of Object.entries(safari)) {
     const name = 'Safari/Figazu-Safari/' + path;
     expected.push(name);
-    assert.deepEqual(entry(name), content, name);
+    assert.ok(entry(name) && Buffer.from(entry(name)).equals(content), name);
   }
   assert.deepEqual(Object.keys(kit).sort(), expected.map(name => 'Figazu-Signing/' + name).sort());
   for (const path of expected.filter(name => name.endsWith('.command'))) {
@@ -46,7 +47,21 @@ test('the two packages and instructions refer to the same release', async () => 
   assert.equal(version, JSON.parse(decode(firefox['manifest.json'])).version);
   assert.ok(decode(entry('Release.html')).includes(version));
   assert.deepEqual(Buffer.from(entry('Figazu-Install.html')), await readFile('dist/Figazu-Install.html'));
-  for (const filename of ['Figazu-Firefox.xpi', 'Figazu-Mac.zip']) {
-    for (const path of ['Release.html', 'Figazu-Install.html']) assert.ok(decode(entry(path)).includes(filename));
+  assert.ok(decode(entry('Release.html')).includes('Figazu-Mac.zip'));
+  for (const path of ['Release.html', 'Figazu-Install.html']) assert.ok(decode(entry(path)).includes('Figazu-Firefox.xpi'));
+  assert.ok(decode(entry('Figazu-Install.html')).includes('Figazu-Safari.zip'));
+});
+
+test('each installation guide opens on its own three illustrated steps and works offline', async () => {
+  for (const id of platforms) {
+    const html = guide(id);
+    assert.ok(html.includes('id="' + id + '" checked'));
+    assert.equal(html.match(/ checked>/g)?.length, 1);
+    const article = html.split('<article class="' + id.toLowerCase() + '">')[1].split('</article>')[0];
+    assert.equal(article.match(/<figure role="img" aria-label="[^"]+">/g)?.length, 3);
+    assert.doesNotMatch(html, /<script|<link |src="https?:|url\(["']?https?:/);
   }
+  assert.equal(decode(safari['install.html']), guide('Safari'));
+  assert.equal(await readFile('dist/Figazu-Chrome/install.html', 'utf8'), guide('Chrome'));
+  assert.equal(await readFile('extension/install.html', 'utf8'), guide('Chrome'));
 });

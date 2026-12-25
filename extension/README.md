@@ -4,7 +4,7 @@
 
 ## Установка
 
-В [install.html](install.html) есть инструкции для Chrome, Firefox и Safari на Mac. Для постоянной установки в Firefox нужен подписанный Mozilla файл XPI, для Safari — подписанное приложение Figazu для Mac.
+Откройте `Figazu-Install.pdf` в архиве Chrome или посмотрите [три шага с иллюстрациями](https://github.com/Promobaf/Figazu/blob/main/docs/install/Chrome.png). В [install.html](install.html) можно переключаться между Chrome, Firefox, Safari и Figma Desktop без интернета.
 
 1. Распакуйте `Figazu-Chrome.zip`. Откройте в Chrome `chrome://extensions` и включите **Режим разработчика**.
 2. Нажмите **Загрузить распакованное расширение** и выберите папку, в которой лежит `manifest.json`.

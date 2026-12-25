@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { unzipSync, zipSync } from '../vendor/figma.js';
+import { guide } from './guide.mjs';
 
 const dist = resolve(process.argv[2] || 'dist');
 const xpi = await readFile(join(dist, 'Figazu-Firefox.xpi'));
@@ -20,10 +21,14 @@ for (const name of Object.keys(actual)) {
   assert.ok(Object.hasOwn(original, name) || /^META-INF\/[a-zA-Z0-9._-]+$/.test(name), name);
 }
 assert.ok(actual['META-INF/mozilla.rsa']?.length, 'Missing Mozilla signature metadata');
-const bundle = zipSync({
+const contents = {
   'Figazu-Firefox.xpi': [xpi, { level: 0 }],
-  'Figazu-Install.html': actual['install.html']
-}, { mtime: new Date(2020, 0, 1) });
+  'Figazu-Install.html': Buffer.from(guide('Firefox'))
+};
+if (process.argv.includes('--with-pdf')) {
+  contents['Figazu-Install.pdf'] = await readFile(join(dist, 'guides/Firefox.pdf'));
+}
+const bundle = zipSync(contents, { mtime: new Date(2020, 0, 1) });
 const filename = join(dist, 'Figazu-Firefox-' + version + '-signed.zip');
 await writeFile(filename, bundle);
 assert.ok(xpi.equals(unzipSync(await readFile(filename))['Figazu-Firefox.xpi']));

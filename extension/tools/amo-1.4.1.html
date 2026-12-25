@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figazu · Установка и первая вставка в Figma</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #242424; background: #fafafa; font: 16px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+  main { max-width: 810px; padding: 38px 24px 64px; margin: auto }
+  header { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 650 }
+  h1, h2, h3 { line-height: 1.24; margin: 0 0 12px; font-weight: 650; letter-spacing: -.025em }
+  h1 { margin-top: 20px; font-size: clamp(29px, 5vw, 40px) }
+  h2 { margin-top: 34px; font-size: 24px }
+  h3 { font-size: 19px }
+  p { margin: 0 0 14px }
+  .lead { color: #505050; margin-bottom: 24px }
+  strong { font-weight: 650 }
+  a { color: #115ea3; text-underline-offset: 3px }
+  code, kbd { font: .9em/1.5 ui-monospace, Consolas, monospace; background: #eef1f4; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere }
+  kbd { white-space: nowrap; border: 1px solid #d1d1d1; background: #fff }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+  legend { margin-bottom: 10px; padding: 0; font-weight: 600 }
+  input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+  label { display: inline-block; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600 }
+  label:hover { background: #ebf3fc }
+  input:focus-visible + label { outline: 2px solid #242424; outline-offset: 2px }
+  input:checked + label { color: white; background: #0f6cbd }
+  section { display: none; margin-top: 14px; padding: 22px 24px; background: white; border: 1px solid #dedede; border-radius: 8px }
+  #Safari:checked ~ .Safari, #Firefox:checked ~ .Firefox, #Chrome:checked ~ .Chrome { display: block }
+  ol { padding-left: 1.5em; margin: 14px 0 18px }
+  li { margin: 9px 0; padding-left: 5px }
+  li::marker { color: #115ea3; font-weight: 650 }
+  .note { padding: 12px 16px; background: #ebf3fc; border-left: 3px solid #0f6cbd; margin-bottom: 0 }
+  details { margin-top: 18px; border-top: 1px solid #dedede; padding-top: 14px }
+  summary { color: #115ea3; cursor: pointer; font-weight: 600 }
+  details p { margin: 10px 0 0 }
+  .ref { margin: 14px 0 0; font-size: 14px }
+  footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid #dedede; color: #505050; font-size: 14px }
+  @media(max-width: 500px) { main { padding: 20px 15px 34px } label { padding: 8px 10px } section { padding: 16px } }
+  @media print { main { max-width: none; padding: 0 } body { background: white; font-size: 11pt } section { display: block; break-inside: avoid } label, legend, input { display: none } h2 { break-after: avoid } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon48.png" width="36" height="36" alt="">Figazu</header>
+  <h1>Установка и первая вставка в Figma</h1>
+  <p class="lead">Figazu переносит задачи Azure Boards и страницы Confluence в Figma Design. Для вставки на холст достаточно расширения в браузере.</p>
+  <fieldset>
+    <legend>Выберите браузер на компьютере</legend>
+    <input type="radio" name="browser" id="Safari" checked><label for="Safari">Safari</label>
+    <input type="radio" name="browser" id="Firefox"><label for="Firefox">Firefox</label>
+    <input type="radio" name="browser" id="Chrome"><label for="Chrome">Chrome</label>
+    <section class="Safari">
+      <h3>Safari 18.4 и новее на Mac</h3>
+      <p>Для постоянной установки получите у разработчика подписанное приложение <code>Figazu.app</code> в архиве <code>Figazu-Mac.zip</code>.</p>
+      <ol>
+        <li>Завершите Safari через <kbd>⌘Q</kbd>, чтобы убрать прежнюю временную копию. Распакуйте <code>Figazu-Mac.zip</code>, если Safari не сделал это автоматически.</li>
+        <li>Перетащите <strong>Figazu</strong> в папку <strong>Программы</strong> и откройте приложение оттуда один раз. Оставьте его в этой папке.</li>
+        <li>Откройте <strong>Safari → Настройки → Расширения</strong> и включите <strong>Figazu</strong> для нужного профиля. Откройте задачу или страницу, нажмите значок Figazu и разрешите доступ к этому сайту.</li>
+        <li>Снова завершите Safari через <kbd>⌘Q</kbd> и запустите его. Убедитесь, что Figazu включён в разделе <strong>Расширения</strong> и открывается на нужной странице.</li>
+      </ol>
+      <p class="note"><strong>Обновление.</strong> Завершите Safari и Figazu, замените приложение в «Программах» новой подписанной версией и откройте её один раз. Проверьте разрешения в Safari.</p>
+      <details>
+        <summary>Есть только Figazu-Safari.zip? Это временная версия</summary>
+        <p>Safari удалит её при выходе или через 24 часа, в зависимости от того, что наступит раньше. Для постоянной установки нужен выпуск приложения по инструкции <code>Release.html</code> из комплекта разработчика.</p>
+        <p>Для разовой проверки откройте <strong>Safari → Настройки → Дополнения</strong> (Advanced), включите функции для веб-разработчиков. На вкладке <strong>Разработчик</strong> нажмите <strong>Добавить временное расширение</strong>, выберите ZIP или папку с <code>manifest.json</code> и включите Figazu в разделе «Расширения».</p>
+        <p class="ref"><a href="https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension">Как Apple ограничивает временную установку</a></p>
+      </details>
+    </section>
+    <section class="Firefox">
+      <h3>Firefox 142 и новее на компьютере</h3>
+      <p>Для постоянной установки получите у разработчика файл <code>Figazu-Firefox.xpi</code> с подписью Mozilla. Оставьте его в исходном виде.</p>
+      <ol>
+        <li>Если загружали временную копию, полностью закройте Firefox и запустите его заново. Введите <code>about:addons</code> в адресную строку и нажмите <kbd>Enter</kbd>.</li>
+        <li>Откройте <strong>Расширения</strong>. Нажмите шестерёнку вверху и выберите <strong>Установить дополнение из файла…</strong></li>
+        <li>Выберите подписанный файл <code>.xpi</code>, проверьте название Figazu и запрашиваемые разрешения. Подтвердите установку кнопкой <strong>Добавить</strong>.</li>
+        <li>Полностью закройте Firefox и откройте его снова в том же профиле. Убедитесь, что Figazu включён в <code>about:addons</code>. Откройте задачу и нажмите <strong>Расширения → Figazu</strong>.</li>
+      </ol>
+      <p class="note"><strong>Обновление.</strong> Установите новый подписанный <code>.xpi</code> тем же способом поверх текущей версии. Для этой сборки обновления распространяются вручную.</p>
+      <details>
+        <summary>Есть только Figazu-Firefox.zip? Это временная версия</summary>
+        <p>Переименование ZIP в XPI не добавит подпись. Для выпуска постоянной версии разработчику понадобится <code>Release.html</code> из комплекта для подписи.</p>
+        <p>Для разовой проверки откройте <code>about:debugging#/runtime/this-firefox</code>, нажмите <strong>Загрузить временное дополнение…</strong> и выберите <code>Figazu-Firefox.zip</code>. При перезапуске Firefox его удалит.</p>
+        <p class="ref"><a href="https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/">Срок временной установки по правилам Mozilla</a></p>
+      </details>
+    </section>
+    <section class="Chrome">
+      <h3>Google Chrome на компьютере</h3>
+      <ol>
+        <li>Распакуйте <code>Figazu-Chrome.zip</code> в отдельную папку, которую сможете оставить на компьютере.</li>
+        <li>Введите <code>chrome://extensions</code> в адресную строку и включите <strong>Режим разработчика</strong>.</li>
+        <li>Нажмите <strong>Загрузить распакованное расширение</strong>. Выберите папку, в которой виден файл <code>manifest.json</code>.</li>
+        <li>При желании закрепите Figazu через меню <strong>Расширения</strong> рядом с адресной строкой. Обновите открытую вкладку Azure Boards.</li>
+      </ol>
+      <p class="note">Для обновления замените файлы в той же папке, откройте <code>chrome://extensions</code> и нажмите кнопку перезагрузки на карточке Figazu.</p>
+    </section>
+  </fieldset>
+  <h2>Проверка первой вставки</h2>
+  <ol>
+    <li>Войдите в Azure Boards и откройте задачу из коллекции Datagile на <code>azure.da.lan</code>. Или откройте опубликованную страницу Confluence. Для копирования части страницы выделите нужный фрагмент.</li>
+    <li>Нажмите <strong>Figazu</strong>. Для задачи Azure Boards появятся номер и имя автора, если оно доступно. Для Confluence появится название страницы или пометка «Фрагмент Confluence».</li>
+    <li>Нажмите <strong>Скопировать для Figma</strong> и дождитесь сообщения «Скопировано». Держите окно расширения открытым до завершения.</li>
+    <li>В Figma Desktop или Figma в браузере щёлкните по свободному месту на холсте. На Mac нажмите <kbd>⌘V</kbd>, в Windows или Linux — <kbd>Ctrl+V</kbd>.</li>
+  </ol>
+  <p>На холсте должен появиться редактируемый фрейм с заголовком и ссылкой на оригинал. Для задачи Azure Boards также выводится имя автора, если оно доступно.</p>
+  <h2>Если что-то пошло не так</h2>
+  <p><strong>Figazu не видит страницу.</strong> Проверьте вход на сайт и доступ расширения к текущей вкладке. Обновите страницу, снова выделите нужный текст и откройте Figazu.</p>
+  <p><strong>Вставился текст или пустой фрейм.</strong> Вернитесь в Figazu и выберите <strong>Скачать .fig со ссылками</strong>. В списке файлов Figma нажмите <strong>Import</strong> и выберите скачанный файл. Редактируемый макет откроется отдельным документом.</p>
+  <p><strong>Нужна новая страница в открытом файле.</strong> Откройте файл Figma Design с правом редактирования в том же браузере, разрешите Figazu доступ к <code>www.figma.com</code> и разверните список Pages. На исходной вкладке нажмите <strong>Отправить в Figma…</strong>, выберите файл и нажмите <strong>Создать страницу в файле</strong>. Если страница уже создана, проверьте холст перед повторной вставкой.</p>
+  <footer>При открытии расширения на вкладке задачи Figazu запрашивает у Azure Boards имя автора. Описание и изображения загружаются по вашей команде. Копирование заменяет содержимое буфера обмена. При прямой отправке текст, ссылки и доступные изображения попадают в выбранный файл Figma.</footer>
+</main>
+</body>
+</html>

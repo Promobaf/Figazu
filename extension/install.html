@@ -1,114 +1,108 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Figazu · Установка и первая вставка в Figma</title>
-<style>
-  * { box-sizing: border-box }
-  body { margin: 0; color: #242424; background: #fafafa; font: 16px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif }
-  main { max-width: 810px; padding: 38px 24px 64px; margin: auto }
-  header { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 650 }
-  h1, h2, h3 { line-height: 1.24; margin: 0 0 12px; font-weight: 650; letter-spacing: -.025em }
-  h1 { margin-top: 20px; font-size: clamp(29px, 5vw, 40px) }
-  h2 { margin-top: 34px; font-size: 24px }
-  h3 { font-size: 19px }
-  p { margin: 0 0 14px }
-  .lead { color: #505050; margin-bottom: 24px }
-  strong { font-weight: 650 }
-  a { color: #115ea3; text-underline-offset: 3px }
-  code, kbd { font: .9em/1.5 ui-monospace, Consolas, monospace; background: #eef1f4; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere }
-  kbd { white-space: nowrap; border: 1px solid #d1d1d1; background: #fff }
-  fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
-  legend { margin-bottom: 10px; padding: 0; font-weight: 600 }
-  input { position: absolute; width: 1px; height: 1px; opacity: 0 }
-  label { display: inline-block; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600 }
-  label:hover { background: #ebf3fc }
-  input:focus-visible + label { outline: 2px solid #242424; outline-offset: 2px }
-  input:checked + label { color: white; background: #0f6cbd }
-  section { display: none; margin-top: 14px; padding: 22px 24px; background: white; border: 1px solid #dedede; border-radius: 8px }
-  #Safari:checked ~ .Safari, #Firefox:checked ~ .Firefox, #Chrome:checked ~ .Chrome { display: block }
-  ol { padding-left: 1.5em; margin: 14px 0 18px }
-  li { margin: 9px 0; padding-left: 5px }
-  li::marker { color: #115ea3; font-weight: 650 }
-  .note { padding: 12px 16px; background: #ebf3fc; border-left: 3px solid #0f6cbd; margin-bottom: 0 }
-  details { margin-top: 18px; border-top: 1px solid #dedede; padding-top: 14px }
-  summary { color: #115ea3; cursor: pointer; font-weight: 600 }
-  details p { margin: 10px 0 0 }
-  .ref { margin: 14px 0 0; font-size: 14px }
-  footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid #dedede; color: #505050; font-size: 14px }
-  @media(max-width: 500px) { main { padding: 20px 15px 34px } label { padding: 8px 10px } section { padding: 16px } }
-  @media print { main { max-width: none; padding: 0 } body { background: white; font-size: 11pt } section { display: block; break-inside: avoid } label, legend, input { display: none } h2 { break-after: avoid } }
-</style>
-</head>
-<body>
-<main>
-  <header><img src="icon48.png" width="36" height="36" alt="">Figazu</header>
-  <h1>Установка и первая вставка в Figma</h1>
-  <p class="lead">Figazu переносит задачи Azure Boards и страницы Confluence в Figma Design. Для вставки на холст достаточно расширения в браузере.</p>
-  <fieldset>
-    <legend>Выберите браузер на компьютере</legend>
-    <input type="radio" name="browser" id="Safari" checked><label for="Safari">Safari</label>
-    <input type="radio" name="browser" id="Firefox"><label for="Firefox">Firefox</label>
-    <input type="radio" name="browser" id="Chrome"><label for="Chrome">Chrome</label>
-    <section class="Safari">
-      <h3>Safari 18.4 и новее на Mac</h3>
-      <p>Для постоянной установки получите у разработчика подписанное приложение <code>Figazu.app</code> в архиве <code>Figazu-Mac.zip</code>.</p>
-      <ol>
-        <li>Завершите Safari через <kbd>⌘Q</kbd>, чтобы убрать прежнюю временную копию. Распакуйте <code>Figazu-Mac.zip</code>, если Safari не сделал это автоматически.</li>
-        <li>Перетащите <strong>Figazu</strong> в папку <strong>Программы</strong> и откройте приложение оттуда один раз. Оставьте его в этой папке.</li>
-        <li>Откройте <strong>Safari → Настройки → Расширения</strong> и включите <strong>Figazu</strong> для нужного профиля. Откройте задачу или страницу, нажмите значок Figazu и разрешите доступ к этому сайту.</li>
-        <li>Снова завершите Safari через <kbd>⌘Q</kbd> и запустите его. Убедитесь, что Figazu включён в разделе <strong>Расширения</strong> и открывается на нужной странице.</li>
-      </ol>
-      <p class="note"><strong>Обновление.</strong> Завершите Safari и Figazu, замените приложение в «Программах» новой подписанной версией и откройте её один раз. Проверьте разрешения в Safari.</p>
-      <details>
-        <summary>Есть только Figazu-Safari.zip? Это временная версия</summary>
-        <p>Safari удалит её при выходе или через 24 часа, в зависимости от того, что наступит раньше. Для постоянной установки нужен выпуск приложения по инструкции <code>Release.html</code> из комплекта разработчика.</p>
-        <p>Для разовой проверки откройте <strong>Safari → Настройки → Дополнения</strong> (Advanced), включите функции для веб-разработчиков. На вкладке <strong>Разработчик</strong> нажмите <strong>Добавить временное расширение</strong>, выберите ZIP или папку с <code>manifest.json</code> и включите Figazu в разделе «Расширения».</p>
-        <p class="ref"><a href="https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension">Как Apple ограничивает временную установку</a></p>
-      </details>
-    </section>
-    <section class="Firefox">
-      <h3>Firefox 142 и новее на компьютере</h3>
-      <p>Для постоянной установки получите у разработчика файл <code>Figazu-Firefox.xpi</code> с подписью Mozilla. Оставьте его в исходном виде.</p>
-      <ol>
-        <li>Если загружали временную копию, полностью закройте Firefox и запустите его заново. Введите <code>about:addons</code> в адресную строку и нажмите <kbd>Enter</kbd>.</li>
-        <li>Откройте <strong>Расширения</strong>. Нажмите шестерёнку вверху и выберите <strong>Установить дополнение из файла…</strong></li>
-        <li>Выберите подписанный файл <code>.xpi</code>, проверьте название Figazu и запрашиваемые разрешения. Подтвердите установку кнопкой <strong>Добавить</strong>.</li>
-        <li>Полностью закройте Firefox и откройте его снова в том же профиле. Убедитесь, что Figazu включён в <code>about:addons</code>. Откройте задачу и нажмите <strong>Расширения → Figazu</strong>.</li>
-      </ol>
-      <p class="note"><strong>Обновление.</strong> Установите новый подписанный <code>.xpi</code> тем же способом поверх текущей версии. Для этой сборки обновления распространяются вручную.</p>
-      <details>
-        <summary>Есть только Figazu-Firefox.zip? Это временная версия</summary>
-        <p>Переименование ZIP в XPI не добавит подпись. Для выпуска постоянной версии разработчику понадобится <code>Release.html</code> из комплекта для подписи.</p>
-        <p>Для разовой проверки откройте <code>about:debugging#/runtime/this-firefox</code>, нажмите <strong>Загрузить временное дополнение…</strong> и выберите <code>Figazu-Firefox.zip</code>. При перезапуске Firefox его удалит.</p>
-        <p class="ref"><a href="https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/">Срок временной установки по правилам Mozilla</a></p>
-      </details>
-    </section>
-    <section class="Chrome">
-      <h3>Google Chrome на компьютере</h3>
-      <ol>
-        <li>Распакуйте <code>Figazu-Chrome.zip</code> в отдельную папку, которую сможете оставить на компьютере.</li>
-        <li>Введите <code>chrome://extensions</code> в адресную строку и включите <strong>Режим разработчика</strong>.</li>
-        <li>Нажмите <strong>Загрузить распакованное расширение</strong>. Выберите папку, в которой виден файл <code>manifest.json</code>.</li>
-        <li>При желании закрепите Figazu через меню <strong>Расширения</strong> рядом с адресной строкой. Обновите открытую вкладку Azure Boards.</li>
-      </ol>
-      <p class="note">Для обновления замените файлы в той же папке, откройте <code>chrome://extensions</code> и нажмите кнопку перезагрузки на карточке Figazu.</p>
-    </section>
-  </fieldset>
-  <h2>Проверка первой вставки</h2>
-  <ol>
-    <li>Войдите в Azure Boards и откройте задачу из коллекции Datagile на <code>azure.da.lan</code>. Или откройте опубликованную страницу Confluence. Для копирования части страницы выделите нужный фрагмент.</li>
-    <li>Нажмите <strong>Figazu</strong>. Для задачи Azure Boards появятся номер и имя автора, если оно доступно. Для Confluence появится название страницы или пометка «Фрагмент Confluence».</li>
-    <li>Нажмите <strong>Скопировать для Figma</strong> и дождитесь сообщения «Скопировано». Держите окно расширения открытым до завершения.</li>
-    <li>В Figma Desktop или Figma в браузере щёлкните по свободному месту на холсте. На Mac нажмите <kbd>⌘V</kbd>, в Windows или Linux — <kbd>Ctrl+V</kbd>.</li>
-  </ol>
-  <p>На холсте должен появиться редактируемый фрейм с заголовком и ссылкой на оригинал. Для задачи Azure Boards также выводится имя автора, если оно доступно.</p>
-  <h2>Если что-то пошло не так</h2>
-  <p><strong>Figazu не видит страницу.</strong> Проверьте вход на сайт и доступ расширения к текущей вкладке. Обновите страницу, снова выделите нужный текст и откройте Figazu.</p>
-  <p><strong>Вставился текст или пустой фрейм.</strong> Вернитесь в Figazu и выберите <strong>Скачать .fig со ссылками</strong>. В списке файлов Figma нажмите <strong>Import</strong> и выберите скачанный файл. Редактируемый макет откроется отдельным документом.</p>
-  <p><strong>Нужна новая страница в открытом файле.</strong> Откройте файл Figma Design с правом редактирования в том же браузере, разрешите Figazu доступ к <code>www.figma.com</code> и разверните список Pages. На исходной вкладке нажмите <strong>Отправить в Figma…</strong>, выберите файл и нажмите <strong>Создать страницу в файле</strong>. Если страница уже создана, проверьте холст перед повторной вставкой.</p>
-  <footer>При открытии расширения на вкладке задачи Figazu запрашивает у Azure Boards имя автора. Описание и изображения загружаются по вашей команде. Копирование заменяет содержимое буфера обмена. При прямой отправке текст, ссылки и доступные изображения попадают в выбранный файл Figma.</footer>
-</main>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Figazu · Установка · Chrome</title><style>*{box-sizing:border-box}
+:root{font:16px/1.44 "Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#142942;background:#edf2f8;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,h1,h2,p,ol,figure{margin:0}
+body{padding:24px 12px}
+a{color:#095ea4;text-underline-offset:3px}
+main,.tabs,.help{width:min(794px,100%);margin:auto}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{cursor:pointer;padding:9px 16px;border-radius:8px;font-size:15px;font-weight:600}
+label:hover{background:#dce7f3}
+article{display:none;--brand:#0863b6;--tint:#e8f4ff;--ink:#084f95;min-height:1122px;padding:40px 46px 32px;background:white;flex-direction:column;box-shadow:0 10px 38px #123c6311;border-radius:15px}
+.firefox{--brand:#a74109;--tint:#fff1e2;--ink:#963d0e}
+.safari{--brand:#00766d;--tint:#e1f6f3;--ink:#006058}
+.figma{--brand:#6a40cb;--tint:#f0ebff;--ink:#4e2ead}
+header,footer,.row{display:flex;align-items:center;gap:9px}
+header{font-weight:700;font-size:22px;letter-spacing:-.7px}
+.logo{display:inline-block;width:1.55em;height:1.55em;flex:none;vertical-align:middle}
+header small{margin-left:auto;color:#53657c;font-weight:600;font-size:14px;letter-spacing:.3px}
+h1{font-size:38px;line-height:1.13;font-weight:700;letter-spacing:-1.3px;margin:27px 0 12px}
+.lead{font-size:16px;color:#42546a;line-height:1.5}
+strong{font-weight:650;color:#152943}
+code,kbd{font:600 .94em/1.4 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere}
+code{color:var(--ink,#095ea4)}
+kbd{padding:1px 5px;background:white;border:1px solid #c6d3e2;border-radius:5px;white-space:nowrap;font-size:.86em}
+ol{flex:1;padding:0;counter-reset:step;display:grid;grid-template-rows:repeat(3,1fr);margin:18px 0 12px}
+li{list-style:none;padding:17px 0;display:grid;grid-template-columns:1fr 340px;align-items:center;gap:24px;border-top:1px solid #dde4ee;counter-increment:step}
+h2{font-size:19.5px;line-height:1.24;letter-spacing:-.4px;margin-bottom:9px}
+h2::before{display:block;width:29px;height:29px;text-align:center;margin-bottom:10px;border-radius:50%;font:700 16px/29px "Segoe UI",sans-serif;background:var(--brand);color:white;content:counter(step)}
+li p{font-size:15.5px;color:#374c65;line-height:1.42}
+aside{background:var(--tint);padding:17px 20px;border-radius:12px;line-height:1.45;font-size:15px}
+aside b{display:block;color:var(--ink);font-weight:700;font-size:17px;margin-bottom:4px}
+footer{justify-content:space-between;font-size:13px;color:#596b82;padding-top:20px}
+footer a{text-decoration:none;color:var(--ink);font-weight:600}
+.help{margin-top:20px;padding:0 10px 20px;color:#344a62;font-size:15px}
+summary{font-weight:650;cursor:pointer;margin:12px 0}
+.help p{margin:10px 0}
+/* Simplified, non-interactive UI illustrations. */
+figure{position:relative;margin:0;display:grid;place-items:center;min-height:184px;border-radius:14px;background-color:var(--tint);background-image:radial-gradient(#29446e18 .9px,transparent 1px);background-size:13px 13px;font-size:13px;line-height:1.26;container-type:inline-size}
+.panel{width:88%;background:white;color:#1c293d;border-radius:10px;overflow:visible;box-shadow:0 5px 14px #25395716,0 1px 3px #25395714;border:1px solid #20324921;font-size:clamp(11px,3.8cqw,13px)}
+.bar{background:#f1f3f7;padding:9px 12px;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:10px;font-size:.96em;color:#3b4e66;font-weight:600}
+.dots{display:block;width:7px;height:7px;border-radius:50%;background:#c9d2dc;box-shadow:10px 0 #c9d2dc,20px 0 #c9d2dc;margin-right:20px;flex:none}
+.mac .dots{background:#ff7166;box-shadow:10px 0 #fbc645,20px 0 #50c87e}
+.pad{padding:13px 14px}
+.file,.item,.key{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:5px}
+.file svg,.item svg,.gear svg{width:1.4em;height:1.4em;flex:none}
+.file+.file,.item+.item{margin-top:4px}
+.file .logo{width:1.42em;height:1.42em}
+.u{position:relative;background:#e6f1ff;outline:2px solid #0864cc;color:#084b98;font-weight:600}
+.u::after{content:"";position:absolute;pointer-events:none;right:3%;top:58%;width:25px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M2 2L22 15L13 16L18 26L12 29L7 18L1 24Z' fill='%23142942' stroke='white' stroke-linejoin='round' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;z-index:2;filter:drop-shadow(0 1px 1px #25395742)}
+.btn{display:inline-block;text-align:center;border-radius:6px;padding:7px 11px;background:#e9edf4;color:#263953;font-weight:600}
+.btn.u,.dark .u{border:0;outline:none;background:#0864cc;color:white}
+.btn.u{padding-inline:16px}
+.btn.u::after{right:-10px}
+.addr{background:white;border-radius:16px;padding:6px 12px;color:#182c47;font-weight:500;flex:1;font-family:Consolas,monospace;font-size:1.08em}
+.right{margin-left:auto}
+.end{justify-content:flex-end}
+.gap{margin-top:12px}
+.subtle{color:#576880;font-size:.94em}
+.pill{display:inline-flex;align-items:center;background:#1262c0;padding:3px;width:32px;height:18px;border-radius:12px;flex:none;justify-content:flex-end}
+.pill:before{content:"";width:12px;height:12px;background:white;border-radius:50%}
+.tick{background:#0864cc;display:grid;place-items:center;border-radius:4px;flex:none;width:16px;height:16px;color:white;font-size:13px;font-weight:700}
+.gear{padding:4px 9px;display:flex;align-items:center;gap:4px;background:#eef0f6;border-radius:6px}
+.dark{background:#282828;color:white;padding:10px;width:85%}
+.dark .item{justify-content:space-between}
+.dark .subtle{color:#d8d8d8}
+.dark .u:after{right:12%}
+.mac .bar{background:#f4f4f5;justify-content:center;color:#353842;position:relative}
+.mac .dots{position:absolute;left:12px}
+.switch{display:flex;justify-content:center;gap:7px;font-size:.95em}
+.switch span{padding:6px}
+.switch .selected{color:#095aad;background:#e1edfc;font-weight:600;border-radius:5px}
+@media(max-width:780px){
+  body{padding:12px 8px}article{padding:24px;min-height:auto}h1{font-size:32px}
+  ol{display:block}li{grid-template-columns:1fr 48%;gap:16px;padding:21px 0}
+  .tabs{gap:1px}label{padding:8px 11px}
+}
+@media(max-width:675px){
+  article{padding:20px 16px}header{font-size:19px}header small{font-size:12px}
+  h1{font-size:28px;margin-top:20px}li{display:block}
+  h2::before{display:inline-block;margin:0 9px 0 0}
+  figure{margin:15px auto 0;max-width:380px;min-height:178px}
+  .pad{padding:11px 9px}.panel{width:91%}
+  footer{flex-wrap:wrap;gap:6px;font-size:12px}
+  .lead,li p{font-size:15px}aside{padding:14px}
+}
+@page{size:A4;margin:0}
+@media print{
+  :root,body{background:white;margin:0;padding:0}
+  .tabs,.help,input{display:none}
+  main{width:100%}article{width:210mm;height:296.5mm;min-height:0;box-shadow:none;border-radius:0;break-after:page}
+  article:last-child{break-after:auto}
+  .print-all article{display:flex}
+}
+#Chrome:checked ~ main .chrome{display:flex}#Chrome:checked ~ .tabs [for=Chrome]{background:#095ea4;color:white}#Chrome:focus-visible ~ .tabs [for=Chrome]{outline:2px solid #153654;outline-offset:3px}
+#Firefox:checked ~ main .firefox{display:flex}#Firefox:checked ~ .tabs [for=Firefox]{background:#095ea4;color:white}#Firefox:focus-visible ~ .tabs [for=Firefox]{outline:2px solid #153654;outline-offset:3px}
+#Safari:checked ~ main .safari{display:flex}#Safari:checked ~ .tabs [for=Safari]{background:#095ea4;color:white}#Safari:focus-visible ~ .tabs [for=Safari]{outline:2px solid #153654;outline-offset:3px}
+#Figma:checked ~ main .figma{display:flex}#Figma:checked ~ .tabs [for=Figma]{background:#095ea4;color:white}#Figma:focus-visible ~ .tabs [for=Figma]{outline:2px solid #153654;outline-offset:3px}</style></head><body><input type="radio" name="platform" id="Chrome" checked><input type="radio" name="platform" id="Firefox"><input type="radio" name="platform" id="Safari"><input type="radio" name="platform" id="Figma"><nav class="tabs" aria-label="Выберите программу"><label for="Chrome">Chrome</label><label for="Firefox">Firefox</label><label for="Safari">Safari</label><label for="Figma">Figma Desktop</label></nav><main><article class="chrome"><header><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII=">Figazu<small>Google Chrome на компьютере</small></header><h1>Установка в Chrome</h1><p class="lead">Скачайте <code>Figazu-Chrome.zip</code>. Оставьте распакованную папку на компьютере. Chrome загружает расширение из неё при каждом запуске.</p><ol><li><div><h2>Распакуйте архив</h2><p>В Windows щёлкните правой кнопкой по ZIP и выберите <strong>Извлечь всё…</strong>. На Mac дважды нажмите на архив. Переместите папку в удобное место, например в «Документы».</p></div><figure role="img" aria-label="Папка Figazu-Chrome с файлом manifest.json внутри"><div class="panel "><div class="bar"><i class="dots"></i>Документы</div><div class="pad"><div class="file u"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#edac2c" d="M1 4h9l3 3h10v13H1z"/><path fill="#ffd46a" d="M1 9h22v11H1z"/></svg>Figazu-Chrome</div><div style="padding-left:22px"><div class="file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#fff" stroke="#71839c" stroke-width="1.5" d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h6" stroke="#657994" stroke-width="1.5"/></svg>manifest.json</div><div class="file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#fff" stroke="#71839c" stroke-width="1.5" d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h6" stroke="#657994" stroke-width="1.5"/></svg>popup.html</div></div></div></div></figure></li>
+<li><div><h2>Включите режим разработчика</h2><p>Введите <code>chrome://extensions</code> в адресную строку и нажмите <strong>Enter</strong>. Вверху справа включите переключатель <strong>Режим разработчика</strong>.</p></div><figure role="img" aria-label="На странице расширений включён режим разработчика"><div class="panel "><div class="bar"><i class="dots"></i><span class="addr">chrome://extensions</span></div><div class="pad"><b>Расширения</b><div class="item u gap" style="padding-right:26px">Режим разработчика<span class="right"><span class="pill"></span></span></div></div></div></figure></li>
+<li><div><h2>Загрузите папку</h2><p>Нажмите <strong>Загрузить распакованное расширение</strong>. Выберите папку, в которой сразу виден <code>manifest.json</code>. Подтвердите выбор папки.</p></div><figure role="img" aria-label="Кнопка загрузки распакованного расширения и включённая карточка Figazu"><div class="panel "><div class="bar"><i class="dots"></i>Расширения</div><div class="pad"><div class="item u" style="font-size:.93em">Загрузить распакованное расширение</div><div class="file gap"><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII="><b>Figazu</b><span class="right"><span class="pill"></span></span></div></div></div></figure></li></ol><aside><b>Проверьте расширение</b>Обновите вкладку с задачей или страницей Confluence. Нажмите значок пазла справа от адресной строки. Закрепите <strong>Figazu</strong> кнопкой с булавкой и откройте его с панели Chrome.</aside><footer><span>Figazu 1.4.1 · Схемы интерфейса</span><a href="https://github.com/Promobaf/Figazu/releases/tag/v1.4.1">Файлы на GitHub ↗</a></footer></article>
+<article class="firefox"><header><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII=">Figazu<small>Firefox 142+ на компьютере</small></header><h1>Установка в Firefox</h1><p class="lead">Распакуйте ZIP и найдите <code>Figazu-Firefox.xpi</code>. Файл XPI уже подписан Mozilla. Если скачали его отдельно, сразу переходите к первому шагу.</p><ol><li><div><h2>Откройте дополнения</h2><p>Если раньше ставили временную версию, перезапустите Firefox. В адресной строке введите <code>about:addons</code> и нажмите <strong>Enter</strong>. Слева выберите <strong>Расширения</strong>.</p></div><figure role="img" aria-label="В адресной строке about:addons, слева выбраны расширения"><div class="panel "><div class="bar"><i class="dots"></i><span class="addr">about:addons</span></div><div class="pad"><div style="width:67%"><div class="item u">Расширения</div><div class="item">Темы</div></div></div></div></figure></li>
+<li><div><h2>Выберите установку из файла</h2><p>Нажмите <strong>шестерёнку</strong> рядом с заголовком списка расширений. Выберите <strong>Установить дополнение из файла…</strong>.</p></div><figure role="img" aria-label="Раскрыто меню шестерёнки с установкой дополнения из файла"><div class="panel "><div class="pad"><div class="row"><b>Управление расширениями</b><div class="right"><span class="gear"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="#34415b" stroke-width="4"/><circle cx="12" cy="12" r="10" stroke="#34415b" stroke-width="3" stroke-dasharray="4.3 3.55"/></svg>⌄</span></div></div><div class="item gap subtle">Проверить наличие обновлений</div><div class="item u">Установить дополнение из файла…</div></div></div></figure></li>
+<li><div><h2>Добавьте Figazu</h2><p>Выберите <code>Figazu-Firefox.xpi</code> и нажмите <strong>Открыть</strong>. Проверьте имя и разрешения, затем нажмите <strong>Добавить</strong>. Если Firefox уже показал это окно при скачивании, достаточно подтвердить установку.</p></div><figure role="img" aria-label="Подтверждение установки Figazu с кнопкой Добавить"><div class="panel "><div class="pad"><div class="row"><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII="><b>Добавить Figazu?</b></div><div class="gap subtle">Запрашиваемые разрешения</div><div class="row end gap"><span class="btn">Отмена</span><span class="btn u">Добавить</span></div></div></div></figure></li></ol><aside><b>Проверьте после перезапуска</b>Полностью закройте Firefox и снова откройте его в том же профиле. На странице <code>about:addons</code> Figazu должен быть включён. Загрузка через <code>about:debugging</code> действует только до перезапуска.</aside><footer><span>Figazu 1.4.1 · Схемы интерфейса</span><a href="https://github.com/Promobaf/Figazu/releases/tag/v1.4.1">Файлы на GitHub ↗</a></footer></article>
+<article class="safari"><header><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII=">Figazu<small>Safari 18.4+ на Mac</small></header><h1>Установка в Safari</h1><p class="lead"><strong>Временная установка.</strong> Сохраните <code>Figazu-Safari.zip</code> или распакованную папку. Расширение работает до выхода из Safari, но не дольше 24 часов.</p><ol><li><div><h2>Покажите вкладку разработчика</h2><p>Откройте <strong>Safari → Настройки → Дополнения</strong> (Advanced). Внизу включите <strong>Показывать функции для веб-разработчиков</strong>. Если вкладка «Разработчик» уже есть, перейдите к шагу 2.</p></div><figure role="img" aria-label="Раздел Advanced и флажок для включения функций веб-разработчика"><div class="panel mac"><div class="bar"><i class="dots"></i>Safari</div><div class="pad"><div class="switch"><span>Расширения</span><span class="selected">Дополнения</span></div><div class="item u gap"><span class="tick">✓</span><span>Показывать функции для<br>веб-разработчиков</span></div></div></div></figure></li>
+<li><div><h2>Добавьте расширение</h2><p>На вкладке <strong>Разработчик</strong> (Developer) нажмите <strong>Добавить временное расширение…</strong>. При запросе подтвердите действие в macOS. Выберите ZIP или папку с <code>manifest.json</code>.</p></div><figure role="img" aria-label="В настройках Developer выделена команда Add Temporary Extension"><div class="panel mac"><div class="bar"><i class="dots"></i>Safari</div><div class="pad"><div class="switch"><span>Дополнения</span><span class="selected">Разработчик</span></div><div class="item u gap">Добавить временное расширение…</div></div></div></figure></li>
+<li><div><h2>Включите Figazu</h2><p>На вкладке <strong>Расширения</strong> откройте список временных расширений. Поставьте флажок рядом с <strong>Figazu</strong> и подтвердите включение, если Safari попросит.</p></div><figure role="img" aria-label="В разделе временных расширений установлен флажок Figazu"><div class="panel mac"><div class="bar"><i class="dots"></i>Расширения</div><div class="pad"><div class="subtle">Временные расширения</div><div class="file u gap"><span class="tick">✓</span><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII=">Figazu</div></div></div></figure></li></ol><aside><b>Разрешите доступ к странице</b>Откройте задачу или страницу Confluence, нажмите значок Figazu на панели Safari и разрешите доступ к этому сайту. Когда срок установки закончится, повторите шаги 2 и 3.</aside><footer><span>Figazu 1.4.1 · Схемы интерфейса</span><a href="https://github.com/Promobaf/Figazu/releases/tag/v1.4.1">Файлы на GitHub ↗</a></footer></article>
+<article class="figma"><header><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII=">Figazu<small>Плагин для Azure Boards</small></header><h1>Установка в Figma Desktop</h1><p class="lead">Скачайте <code>Figazu-Figma.zip</code> и распакуйте в постоянную папку. Откройте файл Figma Design с правом редактирования в приложении Figma на компьютере.</p><ol><li><div><h2>Откройте меню плагинов</h2><p>Щёлкните правой кнопкой по пустому месту на холсте. В меню <strong>Plugins</strong> откройте <strong>Development</strong> и выберите <strong>Import plugin from manifest…</strong>.</p></div><figure role="img" aria-label="В меню Plugins выбрана команда Development, Import plugin from manifest"><div class="panel dark"><div class="item">Plugins <span>›</span></div><div class="item">Development <span>›</span></div><div class="item u">Import plugin from manifest…</div></div></figure></li>
+<li><div><h2>Укажите manifest.json</h2><p>В распакованной папке <strong>Figazu-Figma</strong> выберите файл <code>manifest.json</code> и нажмите <strong>Открыть</strong>. Файл должен лежать рядом с <code>code.js</code> и <code>ui.html</code>.</p></div><figure role="img" aria-label="В папке плагина выбран файл manifest.json"><div class="panel "><div class="bar"><i class="dots"></i>Figazu-Figma</div><div class="pad"><div class="file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#fff" stroke="#71839c" stroke-width="1.5" d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h6" stroke="#657994" stroke-width="1.5"/></svg>code.js</div><div class="file u"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#fff" stroke="#71839c" stroke-width="1.5" d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h6" stroke="#657994" stroke-width="1.5"/></svg>manifest.json</div><div class="file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#fff" stroke="#71839c" stroke-width="1.5" d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h6" stroke="#657994" stroke-width="1.5"/></svg>ui.html</div></div></div></figure></li>
+<li><div><h2>Запустите плагин</h2><p>Снова откройте меню <strong>Plugins → Development</strong> и выберите <strong>Figazu</strong>. Вставьте номер или ссылку на задачу Azure Boards и нажмите <strong>Импортировать задачу</strong>.</p></div><figure role="img" aria-label="В окне Figazu введён номер задачи и выделена кнопка импорта"><div class="panel "><div class="bar"><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFxSURBVGhD7Zq/TsMwEIczRggcRh6BkZF34AXYsqLaFSsjW0fEEzAysoGKzvLYrYzdYGRkzFh0Ufnji4tppKMXcT/pm/JLcp9iT05RaIRm14XDyvpLY/2dcfBSOb/8a1bvfcA59saPx3TGdOpQVhYm9GESMGN/U52HfTryV+pQGuef6I2SwK+yMwoHdPQ2xvkreoNEcFnT2QtcY7QoGWPhNBKQuu5/4DYWwN3eLcnFwiISMBbeOiXhRAL04hDoJTC5f15yBp9P37kOFeCICuRQgUzYBSShAtuml0BuD3zv9gn7HlCBTFQghwpkogI5NhHA7qacXM8771wHuwA3KpAK7XOiAqnQPicqkArtc6ICqdA+J/9TQBJEABpakE4sYP2MFmQDr5HAUM7HPuick+GZEy1Jxjh/EQm0Es4HWhQJHi/VoaTzF3j+Kv+oCZpqND2is39m9YuBzA1tYfHrXw6MhTNcUtv/ItC0c+CaTy2boecd7l/N/cqCdUoAAAAASUVORK5CYII=">Figazu</div><div class="pad"><div class="item" style="border:1px solid #becad6">1012259</div><div class="gap"><span class="btn u">Импортировать задачу</span></div></div></div></figure></li></ol><aside><b>Проверьте результат</b>В файле появится страница с описанием задачи. Если страница с таким номером уже есть, выберите её или создайте новую. Оставьте папку плагина на месте, чтобы Figma могла открыть его снова.</aside><footer><span>Figazu 1.4.1 · Схемы интерфейса</span><a href="https://github.com/Promobaf/Figazu/releases/tag/v1.4.1">Файлы на GitHub ↗</a></footer></article></main><div class="help"><details><summary>Как вставить задачу или страницу из браузера</summary><p>Откройте задачу Azure Boards в коллекции Datagile или страницу Confluence. Для копирования части страницы выделите нужный фрагмент. Нажмите значок Figazu, затем <strong>Скопировать для Figma</strong>. Не закрывайте окно, пока не появится сообщение «Скопировано».</p><p>Нажмите на свободное место на холсте Figma Design и вставьте фрейм с помощью <kbd>Ctrl+V</kbd> или <kbd>⌘V</kbd>. Если вставка не сработала, нажмите <strong>Скачать .fig со ссылками</strong> и выберите <strong>Import</strong> в списке файлов Figma.</p><p>Чтобы создать страницу, откройте файл Figma Design в том же браузере, разрешите доступ к www.figma.com и разверните список Pages. На исходной вкладке нажмите <strong>Отправить в Figma…</strong>, выберите файл и нажмите <strong>Создать страницу в файле</strong>.</p></details><details><summary>Как обновить Figazu</summary><p><strong>Chrome.</strong> Замените файлы в папке расширения и нажмите перезагрузку на карточке Figazu в <code>chrome://extensions</code>.</p><p><strong>Firefox.</strong> Установите новый подписанный XPI поверх текущей версии.</p><p><strong>Safari.</strong> Удалите прежнюю временную копию и выберите новый ZIP или папку.</p><p><strong>Figma Desktop.</strong> Закройте плагин и замените файлы в его папке. Запустите Figazu снова через Development.</p></details><p>На иллюстрациях показаны нужные элементы меню. Вид и названия команд зависят от версии программы и языка интерфейса.</p></div></body></html>

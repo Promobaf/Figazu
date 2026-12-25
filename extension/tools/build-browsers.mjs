@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { zipSync } from '../vendor/figma.js';
+import { guide } from './guide.mjs';
 
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(process.argv[2] || 'dist');
@@ -31,11 +32,18 @@ function forBrowser(browser) {
 
 const files = {};
 for (const name of runtime) files[name] = await readFile(join(source, name));
-const guide = (await readFile(join(source, 'install.html'), 'utf8'))
-  .replace('src="icon48.png"', 'src="data:image/png;base64,' + files['icon48.png'].toString('base64') + '"');
+// Keep the exact HTML submitted to Mozilla inside the original 1.4.1 signing input.
+// The signed distribution ZIP includes the new guide alongside the unmodified XPI.
+async function browserGuide(browser) {
+  if (browser !== 'Firefox' || manifest.version !== '1.4.1') return guide(browser);
+  return (await readFile(join(source, 'tools', 'amo-1.4.1.html'), 'utf8'))
+    .replace('src="icon48.png"', 'src="data:image/png;base64,' + files['icon48.png'].toString('base64') + '"')
+    .replace('id="Safari" checked', 'id="Safari"').replace('id="Firefox"', 'id="Firefox" checked');
+}
+const fullGuide = guide();
 await mkdir(output, { recursive: true });
-await writeFile(join(output, 'Figazu-Install.html'), guide);
-const kit = { 'Figazu-Install.html': Buffer.from(guide) };
+await writeFile(join(output, 'Figazu-Install.html'), fullGuide);
+const kit = { 'Figazu-Install.html': Buffer.from(fullGuide) };
 const tool = name => readFile(join(source, 'tools', name));
 const pack = entries => zipSync(entries, { level: 6, mtime: new Date(2020, 0, 1) });
 for (const browser of ['Chrome', 'Firefox', 'Safari']) {
@@ -43,10 +51,12 @@ for (const browser of ['Chrome', 'Firefox', 'Safari']) {
   const contents = {
     ...files,
     'manifest.json': Buffer.from(JSON.stringify(forBrowser(browser), null, 2) + '\n'),
-    'install.html': Buffer.from(guide.replace('id="Safari" checked', 'id="Safari"')
-      .replace('id="' + browser + '"', 'id="' + browser + '" checked'))
+    'install.html': Buffer.from(await browserGuide(browser))
   };
   if (browser === 'Chrome') contents['README.md'] = await readFile(join(source, 'README.md'));
+  if (process.argv.includes('--with-pdf') && browser !== 'Firefox') {
+    contents['Figazu-Install.pdf'] = await readFile(join(output, 'guides', browser + '.pdf'));
+  }
   await mkdir(join(folder, 'vendor'), { recursive: true });
   for (const [name, data] of Object.entries(contents)) await writeFile(join(folder, name), data);
   const archive = pack(contents);

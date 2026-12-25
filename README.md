@@ -2,16 +2,18 @@
 
 **Перенесите требования прямо на холст Figma.** Откройте задачу Azure Boards или выделите часть страницы Confluence. Figazu соберёт редактируемый фрейм со ссылкой на оригинал. Заголовки, абзацы, вложенные списки и ячейки таблиц можно править по отдельности.
 
-[Скачать выпуск 1.4.1](https://github.com/Promobaf/Figazu/releases/tag/v1.4.1) · [Как перенести текст](#первая-вставка) · [Установка](#установка) · [Сборка из исходников](docs/build.md)
+[Скачать выпуск 1.4.1](https://github.com/Promobaf/Figazu/releases/tag/v1.4.1) · [Установка с картинками · PDF](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Install.pdf) · [Первая вставка](#первая-вставка) · [Сборка из исходников](docs/build.md)
 
 ## Какую версию выбрать
 
 | Где работаете | Что скачать | После перезапуска |
 | --- | --- | --- |
 | [Chrome](#chrome) | [Расширение 1.4.1 · ZIP](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Chrome.zip) | Остаётся, пока папка на месте |
-| [Firefox](#firefox) 142+ | [Подписанное расширение 1.4.1 · XPI](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Firefox.xpi) | Остаётся. Проверено в Firefox 162.0.2 |
+| [Firefox](#firefox) 142+ | [Подписанный XPI с инструкцией · ZIP](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Firefox-1.4.1-signed.zip) | Остаётся. Проверено в Firefox 162.0.2 |
 | [Safari](#safari) 18.4+ на Mac | [Временное расширение 1.4.1 · ZIP](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Safari.zip) | До выхода из Safari или до 24 часов |
 | [Figma Desktop](#figma-desktop) | [Плагин для Azure Boards · ZIP](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Figma.zip) | Остаётся, пока папка на месте |
+
+**В каждом ZIP есть `Figazu-Install.pdf`** с тремя шагами для выбранной программы. В HTML-инструкции можно переключаться между программами и читать подсказки без интернета.
 
 Для вставки на существующий холст достаточно **одного браузерного расширения**. Выберите плагин Figma Desktop, если хотите импортировать задачу по номеру, обновлять её описание или автоматически создавать страницы по правилам. Для Confluence используйте расширение.
 
@@ -33,6 +35,13 @@
 
 ### Chrome
 
+<details>
+<summary>Показать на картинках, как выбрать папку Chrome</summary>
+
+![Chrome. Распакуйте ZIP, включите режим разработчика и загрузите папку с manifest.json](docs/install/Chrome.png)
+
+</details>
+
 1. [Скачайте архив Chrome](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Chrome.zip) и распакуйте в постоянную папку.
 2. Введите `chrome://extensions` в адресную строку. Включите **Режим разработчика**.
 3. Нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
@@ -42,14 +51,28 @@
 
 ### Firefox
 
+<details>
+<summary>Показать на картинках, где установить XPI</summary>
+
+![Firefox. В about:addons откройте меню шестерёнки, выберите установку из файла и подтвердите добавление Figazu](docs/install/Firefox.png)
+
+</details>
+
 1. Если раньше загружали временное дополнение, полностью закройте Firefox и запустите снова.
-2. [Скачайте подписанный XPI](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Firefox.xpi). Если Firefox сразу предложит установить Figazu, проверьте название и нажмите **Добавить**.
+2. Распакуйте ZIP из таблицы или [скачайте подписанный XPI отдельно](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Firefox.xpi). Если Firefox сразу предложит установить Figazu, проверьте название и нажмите **Добавить**.
 3. Если файл сохранился на диск, откройте `about:addons` → **Расширения** → **⚙ → Установить дополнение из файла…**. Выберите `Figazu-Firefox.xpi` и нажмите **Добавить**.
 4. Перезапустите Firefox. В том же профиле Figazu останется включённым в `about:addons`.
 
 Mozilla подписала эту версию для самостоятельного распространения без публикации в каталоге. Устанавливайте новые подписанные XPI поверх текущей версии. [Скачать XPI вместе с инструкцией в ZIP](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Firefox-1.4.1-signed.zip).
 
 ### Safari
+
+<details>
+<summary>Показать на картинках, как добавить временное расширение</summary>
+
+![Safari. Включите функции веб-разработчика, добавьте временное расширение и поставьте флажок Figazu](docs/install/Safari.png)
+
+</details>
 
 > [!WARNING]
 > В этом выпуске для Safari доступна только временная установка. Расширение удалится при выходе из Safari или через 24 часа, в зависимости от того, что наступит раньше. Подписанного приложения для Mac пока нет.
@@ -60,6 +83,13 @@ Mozilla подписала эту версию для самостоятельн
 4. На вкладке **Расширения** включите Figazu и разрешите доступ к нужной странице.
 
 ### Figma Desktop
+
+<details>
+<summary>Показать на картинках, как импортировать manifest.json</summary>
+
+![Figma Desktop. Откройте Plugins, Development, Import plugin from manifest, выберите manifest.json и запустите Figazu](docs/install/Figma.png)
+
+</details>
 
 1. [Скачайте плагин](https://github.com/Promobaf/Figazu/releases/download/v1.4.1/Figazu-Figma.zip) и распакуйте его в постоянную папку.
 2. В открытом файле Figma Design выберите **Plugins → Development → Import plugin from manifest…**. Укажите `manifest.json` из папки плагина.
