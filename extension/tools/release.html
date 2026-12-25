@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figazu {{version}} · Выпуск для Firefox и Safari</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #242424; background: #f6f7f9; font: 16px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+  main { max-width: 818px; margin: auto; padding: 38px 24px 64px }
+  header { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 650 }
+  h1, h2 { line-height: 1.22; letter-spacing: -.025em; font-weight: 650; margin: 0 0 12px }
+  h1 { font-size: clamp(29px, 5vw, 39px); margin-top: 20px }
+  h2 { font-size: 24px }
+  p { margin: 0 0 14px }
+  a { color: #115ea3; text-underline-offset: 3px }
+  section { margin: 18px 0; padding: 24px; background: white; border: 1px solid #dedede; border-radius: 10px }
+  ol { padding-left: 1.4em }
+  li { padding-left: 4px; margin: 10px 0 }
+  li::marker { color: #115ea3; font-weight: 650 }
+  code { font: .9em/1.5 ui-monospace, Consolas, monospace; background: #eef1f4; padding: 2px 4px; border-radius: 4px; overflow-wrap: anywhere }
+  .notice { padding: 12px 16px; background: #fff3dc; border-left: 3px solid #b65b00 }
+  .links { margin-bottom: 0; font-size: 14px }
+  @media(max-width: 500px) { main { padding: 20px 14px } section { padding: 16px } }
+  @media print { main { max-width: none; padding: 0 } body { background: white; font-size: 11pt } section { break-inside: avoid } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="Safari/Figazu-Safari/icon48.png" width="36" height="36" alt="">Figazu · {{version}}</header>
+  <h1>Как выпустить постоянную версию</h1>
+  <p>Распакуйте <code>Figazu-Signing.zip</code> целиком. Подпись нужна один раз для каждой новой версии. Коллегам понадобятся только готовые файлы и <a href="Figazu-Install.html">инструкция по установке</a>.</p>
+  <p class="notice"><strong>Комплект ещё не подписан.</strong> При отправке на проверку Mozilla получит расширение и исходники, а Apple — приложение с расширением. Код содержит адрес внутреннего Azure Boards. Перед отправкой согласуйте передачу кода. Задачи и данные для входа в комплект не входят.</p>
+  <section>
+    <h2>Firefox · Подпись без публикации в каталоге</h2>
+    <p>Подойдёт Windows, macOS или Linux. Нужен аккаунт разработчика Mozilla. Оба архива находятся в папке <code>Firefox</code>.</p>
+    <ol>
+      <li>Войдите в <a href="https://addons.mozilla.org/ru/developers/">Центр разработчика Mozilla</a>. Для первого выпуска выберите отправку нового дополнения и самостоятельное распространение <strong>On your own</strong> (Unlisted).</li>
+      <li>Загрузите <code>Figazu-Firefox.zip</code> как расширение. Убедитесь, что в отчёте указана версия <strong>{{version}}</strong> и нет ошибок.</li>
+      <li>В вопросе об исходном коде выберите «Да» и прикрепите <code>Figazu-Firefox-Source.zip</code>. В нём есть <code>README.md</code> с инструкцией для проверяющего. Завершите отправку на подпись.</li>
+      <li>После одобрения откройте список версий Figazu и скачайте подписанный файл этой версии. Если ссылка запускает установку, выберите «Сохранить ссылку как…». Сохраните файл как <code>Figazu-Firefox.xpi</code> без распаковки и пересборки.</li>
+    </ol>
+    <p>Для обновления увеличьте версию, сохраните ID <code>figazu@figazu.local</code> и отправьте новую версию из карточки существующего дополнения по тому же каналу.</p>
+    <p class="links"><a href="https://extensionworkshop.com/documentation/publish/submitting-an-add-on/">Отправка дополнения</a> · <a href="https://extensionworkshop.com/documentation/publish/self-distribution/">Самостоятельное распространение</a></p>
+  </section>
+  <section>
+    <h2>Safari · Приложение для Mac вне App Store</h2>
+    <p>Нужен Mac с Xcode и учётной записью команды Apple Developer Program с доступом к подписи Developer ID Application. Откройте в Терминале папку <code>Safari</code> из комплекта.</p>
+    <ol>
+      <li>Выполните <code>bash Create-project.command</code>. Укажите уникальный Bundle ID приложения вашей организации. Скрипт создаст отдельный проект Xcode для Mac и откроет его. Проверьте предупреждения упаковщика.</li>
+      <li>В <strong>Signing &amp; Capabilities</strong> у приложения и расширения выберите одну команду, включите автоматическую подпись и Hardened Runtime. Проверьте, что у них разные Bundle ID. Сохраните оба ID для обновлений. В обоих targets задайте версию <strong>{{version}}</strong> и одинаковый номер сборки.</li>
+      <li>Выберите схему приложения <strong>Figazu</strong> и Mac как устройство. Нажмите <strong>Product → Archive</strong>. В Organizer выберите <strong>Distribute App → Direct Distribution</strong>. Проверьте команду и подтвердите отправку Apple на нотариальную проверку.</li>
+      <li>После успешной проверки экспортируйте из Organizer приложение с подтверждением Apple. В той же папке в Терминале наберите <code>bash Package-app.command</code>, добавьте пробел, перетащите экспортированное <code>Figazu.app</code> в окно и нажмите Enter.</li>
+      <li>Скрипт сверит версию и файлы расширения, проверит подписи, результат нотариальной проверки и допуск Gatekeeper. После успешной проверки он напечатает путь к <code>Figazu-Mac.zip</code>.</li>
+    </ol>
+    <p>Для обновления соберите новый проект с прежними ID и командой, увеличьте версию и номер сборки. Каждый выпуск пройдёт проверку Apple.</p>
+    <p class="links"><a href="https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari">Упаковка для Safari</a> · <a href="https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac/">Подпись и экспорт</a> · <a href="https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension">Распространение</a></p>
+  </section>
+  <h2>Перед раздачей коллегам</h2>
+  <p>Установите подписанный файл по <a href="Figazu-Install.html">инструкции</a>. Полностью завершите браузер и запустите в том же профиле. Убедитесь, что Figazu остался включён и копирует задачу или страницу в Figma. Проверьте это отдельно в Firefox и Safari.</p>
+</main>
+</body>
+</html>

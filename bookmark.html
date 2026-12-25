@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figazu — закладка «В Figma»</title>
+<style>:root {
+  --colorNeutralBackground1: #ffffff;
+  --colorNeutralForeground1: #242424;
+  --fontSizeBase300: 14px;
+  --lineHeightBase300: 20px;
+  --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --fontSizeBase500: 20px;
+  --lineHeightBase500: 28px;
+  --fontWeightSemibold: 600;
+  --colorBrandBackground2Pressed: #96c6fa;
+  --colorBrandForeground2Pressed: #0a2e4a;
+  --colorNeutralBackground2: #fafafa;
+  --colorBrandBackground: #0f6cbd;
+  --colorNeutralForegroundOnBrand: #ffffff;
+  --borderRadiusXLarge: 8px;
+  --fontSizeBase200: 12px;
+  --colorNeutralForeground3: #616161;
+  --lineHeightBase200: 16px;
+  --colorNeutralStroke2: #e0e0e0;
+  --borderRadiusMedium: 4px;
+  --colorNeutralForeground2: #424242;
+  --fontWeightRegular: 400;
+  --colorBrandForegroundLinkHover: #0f548c;
+  --borderRadiusSmall: 2px;
+  --colorCompoundBrandStroke: #0f6cbd;
+  --colorNeutralStroke1: #d1d1d1;
+  --colorNeutralStrokeAccessible: #616161;
+  --colorBrandForeground1: #0f6cbd;
+  --colorNeutralStroke1Hover: #c7c7c7;
+  --colorNeutralStrokeAccessibleHover: #575757;
+  --colorStrokeFocus2: #000000;
+  --colorBrandBackgroundHover: #115ea3;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorNeutralBackground1Hover: #f5f5f5;
+  --colorNeutralForegroundDisabled: #bdbdbd;
+  --colorNeutralBackgroundDisabled: #f0f0f0;
+  --colorNeutralStrokeDisabled: #e0e0e0;
+  --fontSizeBase400: 16px;
+  --lineHeightBase400: 22px;
+  --colorBrandForegroundLink: #115ea3;
+  --colorStatusSuccessBorder1: #9fd89f;
+  --colorStatusSuccessBackground1: #f1faf1;
+  --colorStatusSuccessForeground1: #0e700e;
+  --colorStatusDangerBorder1: #eeacb2;
+  --colorStatusDangerBackground1: #fdf3f4;
+  --colorStatusDangerForeground2: #6e0811;
+  --fontSizeBase600: 24px;
+  --lineHeightBase600: 32px;
+}
+:root.figma-dark {
+  --colorNeutralBackground1: #292929;
+  --colorNeutralForeground1: #ffffff;
+  --fontSizeBase300: 14px;
+  --lineHeightBase300: 20px;
+  --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --fontSizeBase500: 20px;
+  --lineHeightBase500: 28px;
+  --fontWeightSemibold: 600;
+  --colorBrandBackground2Pressed: #061724;
+  --colorBrandForeground2Pressed: #ebf3fc;
+  --colorNeutralBackground2: #1f1f1f;
+  --colorBrandBackground: #115ea3;
+  --colorNeutralForegroundOnBrand: #ffffff;
+  --borderRadiusXLarge: 8px;
+  --fontSizeBase200: 12px;
+  --colorNeutralForeground3: #adadad;
+  --lineHeightBase200: 16px;
+  --colorNeutralStroke2: #525252;
+  --borderRadiusMedium: 4px;
+  --colorNeutralForeground2: #d6d6d6;
+  --fontWeightRegular: 400;
+  --colorBrandForegroundLinkHover: #62abf5;
+  --borderRadiusSmall: 2px;
+  --colorCompoundBrandStroke: #479ef5;
+  --colorNeutralStroke1: #666666;
+  --colorNeutralStrokeAccessible: #adadad;
+  --colorBrandForeground1: #479ef5;
+  --colorNeutralStroke1Hover: #757575;
+  --colorNeutralStrokeAccessibleHover: #bdbdbd;
+  --colorStrokeFocus2: #ffffff;
+  --colorBrandBackgroundHover: #0f6cbd;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorNeutralBackground1Hover: #3d3d3d;
+  --colorNeutralForegroundDisabled: #5c5c5c;
+  --colorNeutralBackgroundDisabled: #141414;
+  --colorNeutralStrokeDisabled: #424242;
+  --fontSizeBase400: 16px;
+  --lineHeightBase400: 22px;
+  --colorBrandForegroundLink: #479ef5;
+  --colorStatusSuccessBorder1: #107c10;
+  --colorStatusSuccessBackground1: #052505;
+  --colorStatusSuccessForeground1: #54b054;
+  --colorStatusDangerBorder1: #c50f1f;
+  --colorStatusDangerBackground1: #3b0509;
+  --colorStatusDangerForeground2: #eeacb2;
+  --fontSizeBase600: 24px;
+  --lineHeightBase600: 32px;
+}
+@media (prefers-color-scheme: dark) { :root:not(.figma-light) {
+  --colorNeutralBackground1: #292929;
+  --colorNeutralForeground1: #ffffff;
+  --fontSizeBase300: 14px;
+  --lineHeightBase300: 20px;
+  --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --fontSizeBase500: 20px;
+  --lineHeightBase500: 28px;
+  --fontWeightSemibold: 600;
+  --colorBrandBackground2Pressed: #061724;
+  --colorBrandForeground2Pressed: #ebf3fc;
+  --colorNeutralBackground2: #1f1f1f;
+  --colorBrandBackground: #115ea3;
+  --colorNeutralForegroundOnBrand: #ffffff;
+  --borderRadiusXLarge: 8px;
+  --fontSizeBase200: 12px;
+  --colorNeutralForeground3: #adadad;
+  --lineHeightBase200: 16px;
+  --colorNeutralStroke2: #525252;
+  --borderRadiusMedium: 4px;
+  --colorNeutralForeground2: #d6d6d6;
+  --fontWeightRegular: 400;
+  --colorBrandForegroundLinkHover: #62abf5;
+  --borderRadiusSmall: 2px;
+  --colorCompoundBrandStroke: #479ef5;
+  --colorNeutralStroke1: #666666;
+  --colorNeutralStrokeAccessible: #adadad;
+  --colorBrandForeground1: #479ef5;
+  --colorNeutralStroke1Hover: #757575;
+  --colorNeutralStrokeAccessibleHover: #bdbdbd;
+  --colorStrokeFocus2: #ffffff;
+  --colorBrandBackgroundHover: #0f6cbd;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorNeutralBackground1Hover: #3d3d3d;
+  --colorNeutralForegroundDisabled: #5c5c5c;
+  --colorNeutralBackgroundDisabled: #141414;
+  --colorNeutralStrokeDisabled: #424242;
+  --fontSizeBase400: 16px;
+  --lineHeightBase400: 22px;
+  --colorBrandForegroundLink: #479ef5;
+  --colorStatusSuccessBorder1: #107c10;
+  --colorStatusSuccessBackground1: #052505;
+  --colorStatusSuccessForeground1: #54b054;
+  --colorStatusDangerBorder1: #c50f1f;
+  --colorStatusDangerBackground1: #3b0509;
+  --colorStatusDangerForeground2: #eeacb2;
+  --fontSizeBase600: 24px;
+  --lineHeightBase600: 32px;
+} }
+* { box-sizing: border-box }
+html { color-scheme: light; scrollbar-gutter: auto }
+html.figma-dark { color-scheme: dark }
+@media (prefers-color-scheme: dark) { html:not(.figma-light) { color-scheme: dark } }
+body {
+  margin: 0; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);
+  font: var(--fontSizeBase300)/var(--lineHeightBase300) var(--fontFamilyBase);
+}
+h1 { margin: 0; font-size: var(--fontSizeBase500); line-height: var(--lineHeightBase500); font-weight: var(--fontWeightSemibold) }
+::selection { background: var(--colorBrandBackground2Pressed); color: var(--colorBrandForeground2Pressed) }
+.workspace { display: flex; align-items: center; gap: 12px; padding: 20px 24px 16px; background: var(--colorNeutralBackground2) }
+.board-mark {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center;
+  background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); border-radius: var(--borderRadiusXLarge);
+}
+.board-mark svg { display: block; width: 32px; height: 32px }
+#auth-toggle { margin-inline-start: auto; padding: 4px 8px; font-size: var(--fontSizeBase200) }
+#azure-auth { display: grid; gap: 10px; padding: 0 24px 16px; background: var(--colorNeutralBackground2) }
+#azure-auth .hint, #auth-status { margin: 0 }
+.address, .hint { color: var(--colorNeutralForeground3); font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200) }
+.hint { margin: 8px 0 }
+.modes { display: flex; align-items: stretch; gap: 20px; padding-inline: 24px; border-bottom: 1px solid var(--colorNeutralStroke2); background: var(--colorNeutralBackground2) }
+button, .file-button, .bookmark-action {
+  font: inherit; font-weight: var(--fontWeightSemibold); color: inherit; cursor: pointer;
+  border: 1px solid transparent; border-radius: var(--borderRadiusMedium); padding: 7px 14px;
+}
+.modes button { position: relative; padding: 8px 0 12px; background: transparent; color: var(--colorNeutralForeground2); font-weight: var(--fontWeightRegular) }
+.modes button:hover, summary:hover { color: var(--colorBrandForegroundLinkHover) }
+.modes button[aria-pressed="true"] { color: var(--colorNeutralForeground1); font-weight: var(--fontWeightSemibold) }
+.modes button[aria-pressed="true"]::after {
+  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  border-radius: var(--borderRadiusSmall); background: var(--colorCompoundBrandStroke);
+}
+#manual-panel, #auto-panel { padding: 20px 24px }
+form { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px }
+label { display: block; margin-bottom: 6px; color: var(--colorNeutralForeground1); font-weight: var(--fontWeightSemibold) }
+input, select, textarea {
+  width: 100%; min-width: 0; min-height: 36px; padding: 6px 10px; font: inherit; color: inherit;
+  background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium); caret-color: var(--colorBrandForeground1);
+}
+:is(input,textarea)::placeholder { color: var(--colorNeutralForeground3) }
+:is(input,select,textarea):hover { border-color: var(--colorNeutralStroke1Hover); border-bottom-color: var(--colorNeutralStrokeAccessibleHover) }
+:is(input,select,textarea):focus-visible { outline: 0; border-bottom-color: var(--colorCompoundBrandStroke); box-shadow: inset 0 -1px var(--colorCompoundBrandStroke) }
+:is(button,summary,.bookmark-action):focus-visible, .file-button:focus-within { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px }
+.primary, .bookmark-action { color: var(--colorNeutralForegroundOnBrand); background: var(--colorBrandBackground) }
+.primary:enabled:hover, .bookmark-action:hover { background: var(--colorBrandBackgroundHover) }
+.primary:enabled:active, .bookmark-action:active { background: var(--colorBrandBackgroundPressed) }
+.secondary, .file-button { background: var(--colorNeutralBackground1); border-color: var(--colorNeutralStroke1); color: var(--colorNeutralForeground1) }
+.secondary:enabled:hover, .file-button:hover { background: var(--colorNeutralBackground1Hover) }
+button:disabled { color: var(--colorNeutralForegroundDisabled); background: var(--colorNeutralBackgroundDisabled); cursor: default }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.actions { display: flex; gap: 8px; flex-wrap: wrap }
+.actions .primary { flex: 1 }
+#page-choice, #rule-choices { margin-top: 12px }
+#page-choice .actions, #review-pages { margin-top: 8px }
+#task-text { display: grid; gap: 12px; margin-top: 16px }
+#task-text textarea { display: block; resize: vertical }
+.task-author { margin-top: 4px; color: var(--colorNeutralForeground2); overflow-wrap: anywhere }
+.task-author:empty { display: none }
+.copy-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px }
+.copy-row label, #copy-status { margin: 0 }
+.copy-row button { padding: 3px 9px; font-size: var(--fontSizeBase200) }
+#browser { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--colorNeutralStroke2) }
+summary { cursor: pointer; width: fit-content; color: var(--colorNeutralForeground2); padding: 4px 0; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0;
+  transform: translateY(-1px) rotate(45deg); margin-inline: 2px 10px;
+}
+details[open] > summary::before { transform: translateY(-2px) rotate(135deg) }
+details details { margin-top: 4px }
+.file-button { position: relative; display: inline-flex; margin: 4px 0; align-items: center; padding: 5px 12px }
+.file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+.file-button:has(input:disabled) { color: var(--colorNeutralForegroundDisabled); border-color: var(--colorNeutralStrokeDisabled) }
+body.drag { outline: 2px dashed var(--colorCompoundBrandStroke); outline-offset: -4px }
+#rule-form .hint { margin: 0; text-wrap: pretty }
+#rule-conditions, #rule-preview { display: grid; gap: 14px }
+#auto-panel h2 { margin: 0; font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400) }
+.rule-summary { margin: 4px 0 0; overflow-wrap: anywhere; color: var(--colorNeutralForeground2) }
+.review-list { list-style: none; min-width: 0; padding: 0; margin: 0; border-top: 1px solid var(--colorNeutralStroke2) }
+.review-list:empty { display: none }
+.review-list li { padding: 6px 0; border-bottom: 1px solid var(--colorNeutralStroke2) }
+.review-list li > div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.review-list .task-author { margin: 0; font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200) }
+.check-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: var(--fontWeightRegular); cursor: pointer }
+.check-line input { flex: none; width: 16px; min-height: 0; height: 16px; margin: 2px 0 0; accent-color: var(--colorBrandBackground) }
+.check-line input:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px }
+.rule-note { margin: 0 0 12px }
+#rule-monitor .actions { margin-top: 16px }
+#rule-monitor .actions button { padding-inline: 10px; white-space: nowrap }
+#last-page { overflow-wrap: anywhere; margin: 10px 0 }
+#open-result { display: block; max-width: 100%; padding: 2px 0; text-align: left; background: transparent; border: 0; color: var(--colorBrandForegroundLink); overflow-wrap: anywhere }
+#open-result:hover { text-decoration: underline }
+output {
+  display: block; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground2); overflow-wrap: anywhere;
+}
+output[data-tone="success"] { border-color: var(--colorStatusSuccessBorder1); background: var(--colorStatusSuccessBackground1); color: var(--colorStatusSuccessForeground1) }
+output[data-tone="error"], output[data-error="true"] { border-color: var(--colorStatusDangerBorder1); background: var(--colorStatusDangerBackground1); color: var(--colorStatusDangerForeground2) }
+output:empty, [hidden] { display: none !important }
+@media (forced-colors: active) {
+  .modes button[aria-pressed="true"]::after { background: Highlight; forced-color-adjust: none }
+  :is(input,select,textarea):focus-visible { outline: 2px solid Highlight }
+}
+.guide { max-width: 38rem; margin: clamp(24px,10vh,96px) auto; padding-inline: 24px }
+.guide h1 { font-size: var(--fontSizeBase600); line-height: var(--lineHeightBase600) }
+.guide p { line-height: 1.5 }
+.bookmark-action { display: inline-block; text-decoration: none; cursor: grab }
+</style>
+<main class="guide">
+<h1>Перенос из открытой задачи</h1>
+<p>Перетащите ссылку «В Figma» на панель закладок браузера. В Edge и Chrome панель можно показать сочетанием Ctrl+Shift+B.</p>
+<p><a class="bookmark-action" href="javascript:void((async%20()%20%3D%3E%20%7B%0Aconst%20collection%20%3D%20%27https%3A%2F%2Fazure.da.lan%2FDatagile%2F%27%3B%0A%0Afunction%20taskPageName(item)%20%7B%0A%20%20return%20item.id%20%2B%20%27%20-%20%27%20%2B%20item.title.trim()%3B%0A%7D%0A%0Afunction%20authorLabel(author)%20%7B%0A%20%20return%20author%20%3F%20%27%D0%90%D0%B2%D1%82%D0%BE%D1%80%20%E2%80%94%20%27%20%2B%20author%20%3A%20%27%27%3B%0A%7D%0A%0Afunction%20workItemApiUrl(id)%20%7B%0A%20%20if%20(!Number.isSafeInteger(id)%20%7C%7C%20id%20%3C%201)%20throw%20new%20Error(%27%D0%9D%D0%B5%D0%BA%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.%27)%3B%0A%20%20return%20collection%20%2B%20%27_apis%2Fwit%2Fworkitems%2F%27%20%2B%20id%20%2B%20%27%3Ffields%3DSystem.Title%2CSystem.Description%2CSystem.TeamProject%2CSystem.CreatedBy%26api-version%3D5.0%27%3B%0A%7D%0A%0A%2F%2F%20Shared%20by%20the%20Figma%20UI%20and%20the%20bookmark%20running%20inside%20the%20Azure%20task%20tab.%0Aconst%20format%20%3D%20%27azure-boards-figma%2F1%27%3B%0A%2F%2F%20The%20bookmark%20uses%20the%20browser%20session.%20Only%20the%20plugin%20UI%20can%20supply%20an%20explicit%20login.%0Alet%20azureSession%20%3D%20%7B%20authorization%3A%20%27%27%2C%20rejected%3A%20false%20%7D%3B%0Alet%20onAzureLoginRequired%20%3D%20()%20%3D%3E%20%7B%7D%3B%0A%0Afunction%20inCollection(url)%20%7B%0A%20%20const%20base%20%3D%20new%20URL(collection)%3B%0A%20%20return%20!url.username%20%26%26%20!url.password%20%26%26%20url.origin%20%3D%3D%3D%20base.origin%20%26%26%0A%20%20%20%20url.pathname.toLowerCase().startsWith(base.pathname.toLowerCase())%3B%0A%7D%0A%0Afunction%20taskIdentity(raw)%20%7B%0A%20%20const%20number%20%3D%20typeof%20raw%20%3D%3D%3D%20%27string%27%20%26%26%20%2F%5E%5B%23%E2%84%96%5D%3F%5Cs*(%5Cd%2B)%24%2F.exec(raw.trim())%3B%0A%20%20let%20url%3B%0A%20%20try%20%7B%20url%20%3D%20new%20URL(number%20%3F%20collection%20%2B%20%27_workitems%2Fedit%2F%27%20%2B%20number%5B1%5D%20%3A%20raw)%3B%20%7D%0A%20%20catch%20%7B%20throw%20new%20Error(%27%D0%92%D0%B2%D0%B5%D0%B4%D0%B8%D1%82%D0%B5%20%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20Azure%20Boards%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D1%8C%D1%82%D0%B5%20%D0%B5%D1%91%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D1%83.%27)%3B%20%7D%0A%20%20if%20(!inCollection(url))%20throw%20new%20Error(%27%D0%92%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D0%B8%D0%B7%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%27%20%2B%20collection)%3B%0A%20%20const%20edit%20%3D%20%2F%5C%2F_workitems%5C%2Fedit%5C%2F(%5Cd%2B)%5C%2F%3F%24%2Fi.exec(url.pathname)%3B%0A%20%20const%20board%20%3D%20%2F%5C%2F(%3F%3A_workitems%7C_boards%7C_backlogs)(%3F%3A%5C%2F%7C%24)%7C%5C%2Fweb%5C%2Fwi%5C.aspx%24%2Fi.test(url.pathname)%3B%0A%20%20const%20param%20%3D%20name%20%3D%3E%20Array.from(url.searchParams).find((%5Bkey%5D)%20%3D%3E%20key.toLowerCase()%20%3D%3D%3D%20name)%3F.%5B1%5D%3B%0A%20%20const%20rawId%20%3D%20edit%20%3F%20edit%5B1%5D%20%3A%20board%20%26%26%20(param(%27workitem%27)%20%7C%7C%20param(%27id%27))%3B%0A%20%20const%20id%20%3D%20Number(rawId)%3B%0A%20%20if%20(!%2F%5E%5Cd%2B%24%2F.test(rawId)%20%7C%7C%20!Number.isSafeInteger(id)%20%7C%7C%20id%20%3C%201)%20throw%20new%20Error(%27%D0%9E%D1%82%D0%BA%D1%80%D0%BE%D0%B9%D1%82%D0%B5%20%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%BD%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D1%83%D0%B9%D1%82%D0%B5%20%D0%B5%D1%91%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D1%83.%27)%3B%0A%20%20return%20%7B%20id%2C%20key%3A%20collection.toLowerCase()%20%2B%20id%2C%20url%3A%20url.href%2C%20collection%20%7D%3B%0A%7D%0A%0Aasync%20function%20azureRequest(url%2C%20options%20%3D%20%7B%7D%2C%20expectJson%20%3D%20false)%20%7B%0A%20%20if%20(!inCollection(new%20URL(url)))%20throw%20new%20Error(%27%D0%A0%D0%B5%D1%81%D1%83%D1%80%D1%81%20%D0%B2%D0%BD%D0%B5%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20Azure%20DevOps.%27)%3B%0A%20%20const%20session%20%3D%20azureSession%3B%0A%20%20const%20authError%20%3D%20message%20%3D%3E%20Object.assign(new%20Error(message)%2C%20%7B%20code%3A%20%27AZURE_LOGIN%27%20%7D)%3B%0A%20%20if%20(session.rejected)%20%7B%0A%20%20%20%20const%20message%20%3D%20%27%D0%92%D0%B2%D0%B5%D0%B4%D0%B8%D1%82%D0%B5%20%D0%BB%D0%BE%D0%B3%D0%B8%D0%BD%20%D0%B8%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D1%8C%20%D0%B7%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D0%B2%D1%85%D0%BE%D0%B4.%27%3B%0A%20%20%20%20onAzureLoginRequired(message%2C%20session.windowsOnly)%3B%0A%20%20%20%20throw%20authError(message)%3B%0A%20%20%7D%0A%20%20const%20headers%20%3D%20new%20Headers(options.headers)%3B%0A%20%20if%20(session.authorization)%20headers.set(%27Authorization%27%2C%20session.authorization)%3B%0A%20%20const%20response%20%3D%20await%20fetch(url%2C%20%7B%20...options%2C%20headers%2C%20credentials%3A%20session.authorization%20%3F%20%27omit%27%20%3A%20%27include%27%2C%20redirect%3A%20%27error%27%2C%0A%20%20%20%20cache%3A%20%27no-store%27%2C%20signal%3A%20AbortSignal.timeout(20000)%20%7D)%3B%0A%20%20if%20(session%20!%3D%3D%20azureSession)%20throw%20new%20Error(%27%D0%A3%D1%87%D1%91%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D0%BB%D0%B0%D1%81%D1%8C.%20%D0%9F%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D1%82%D0%B5%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5.%27)%3B%0A%20%20const%20contentType%20%3D%20response.headers.get(%27content-type%27)%20%7C%7C%20%27%27%3B%0A%20%20if%20(response.status%20%3D%3D%3D%20401%20%7C%7C%20(response.ok%20%26%26%20expectJson%20%26%26%20contentType.includes(%27text%2Fhtml%27)))%20%7B%0A%20%20%20%20const%20manual%20%3D%20!!session.authorization%3B%0A%20%20%20%20session.rejected%20%3D%20manual%20%7C%7C%20session.rejected%3B%0A%20%20%20%20session.authorization%20%3D%20%27%27%3B%0A%20%20%20%20const%20challenge%20%3D%20response.headers.get(%27WWW-Authenticate%27)%20%7C%7C%20%27%27%3B%0A%20%20%20%20const%20windowsOnly%20%3D%20%2F%5Cb(Negotiate%7CNTLM)%5Cb%2Fi.test(challenge)%20%26%26%20!%2F%5CbBasic%5Cb%2Fi.test(challenge)%3B%0A%20%20%20%20session.windowsOnly%20%3D%20windowsOnly%3B%0A%20%20%20%20const%20message%20%3D%20windowsOnly%20%3F%20%27Azure%20%D1%82%D1%80%D0%B5%D0%B1%D1%83%D0%B5%D1%82%20%D0%B2%D1%85%D0%BE%D0%B4%20Windows.%20%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%85%D0%BE%D0%B4.%27%20%3A%0A%20%20%20%20%20%20manual%20%3F%20%27Azure%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BD%D1%8F%D0%BB%20%D1%83%D1%87%D1%91%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5.%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5%20%D0%BB%D0%BE%D0%B3%D0%B8%D0%BD%2C%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D1%83%20Basic%20%D0%BD%D0%B0%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B5.%27%20%3A%20%27Azure%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D0%BB%20%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%85%D0%BE%D0%B4.%27%3B%0A%20%20%20%20onAzureLoginRequired(message%2C%20windowsOnly)%3B%0A%20%20%20%20throw%20authError(message)%3B%0A%20%20%7D%0A%20%20if%20(!response.ok)%20throw%20new%20Error(response.status%20%3D%3D%3D%20404%20%3F%20(options.method%20%3D%3D%3D%20%27POST%27%20%3F%20%27%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20Azure%20%D0%BD%D0%B5%20%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD.%27%20%3A%20%27%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B5%20%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D1%8B.%27)%20%3A%0A%20%20%20%20response.status%20%3D%3D%3D%20403%20%3F%20%27%D0%9D%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BE%D1%87%D0%BD%D0%BE%20%D0%BF%D1%80%D0%B0%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D1%82%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%B0%20%D0%B2%20Azure.%27%20%3A%20%27%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80%20Azure%20%D0%B2%D0%B5%D1%80%D0%BD%D1%83%D0%BB%20HTTP%20%27%20%2B%20response.status%20%2B%20%27.%27)%3B%0A%20%20if%20(expectJson%20%26%26%20!contentType.includes(%27application%2Fjson%27))%20throw%20new%20Error(%27Azure%20%D0%B2%D0%B5%D1%80%D0%BD%D1%83%D0%BB%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%20%D0%B2%20%D0%BD%D0%B5%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BD%D0%BD%D0%BE%D0%BC%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B5.%27)%3B%0A%20%20return%20response%3B%0A%7D%0A%0Aconst%20azureGet%20%3D%20url%20%3D%3E%20azureRequest(url)%3B%0Aconst%20azureJson%20%3D%20async%20(url%2C%20options)%20%3D%3E%20(await%20azureRequest(url%2C%20options%2C%20true)).json()%3B%0A%0Aasync%20function%20readTask(raw)%20%7B%0A%20%20const%20item%20%3D%20taskIdentity(raw)%3B%0A%20%20return%20taskFromResponse(item%2C%20await%20azureJson(workItemApiUrl(item.id)))%3B%0A%7D%0A%0A%2F%2F%20Azure%20returns%20either%20an%20identity%20object%20or%20a%20legacy%20%22Name%20%3Caccount%3E%22%20string.%0Afunction%20authorName(identity)%20%7B%0A%20%20const%20value%20%3D%20typeof%20identity%20%3D%3D%3D%20%27string%27%20%3F%20identity%20%3A%0A%20%20%20%20%5Bidentity%3F.displayName%2C%20identity%3F.uniqueName%5D.find(name%20%3D%3E%20typeof%20name%20%3D%3D%3D%20%27string%27%20%26%26%20name.trim())%3B%0A%20%20return%20value%20%3F%20value.replace(%2F%5Cs%2B%3C%5B%5E%3C%3E%5D%2B%3E%5Cs*%24%2F%2C%20%27%27).trim()%20%3A%20%27%27%3B%0A%7D%0A%0Afunction%20taskFromResponse(item%2C%20data)%20%7B%0A%20%20if%20(data.id%20!%3D%3D%20item.id)%20throw%20new%20Error(%27%D0%9D%D0%BE%D0%BC%D0%B5%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%B2%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B5%20Azure%20%D0%BD%D0%B5%20%D1%81%D0%BE%D0%B2%D0%BF%D0%B0%D0%BB%20%D1%81%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D1%8B%D0%BC.%27)%3B%0A%20%20if%20(typeof%20data.fields%3F.%5B%27System.Title%27%5D%20!%3D%3D%20%27string%27)%20throw%20new%20Error(%27Azure%20%D0%B2%D0%B5%D1%80%D0%BD%D1%83%D0%BB%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.%27)%3B%0A%20%20const%20description%20%3D%20data.fields%5B%27System.Description%27%5D%20%3F%3F%20%27%27%3B%0A%20%20if%20(typeof%20description%20!%3D%3D%20%27string%27)%20throw%20new%20Error(%27%D0%9D%D0%B5%D0%BA%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.%27)%3B%0A%20%20const%20project%20%3D%20data.fields%5B%27System.TeamProject%27%5D%3B%0A%20%20if%20(typeof%20project%20%3D%3D%3D%20%27string%27%20%26%26%20project)%20item.url%20%3D%20collection%20%2B%20encodeURIComponent(project)%20%2B%20%27%2F_workitems%2Fedit%2F%27%20%2B%20item.id%3B%0A%20%20return%20%7B%20...item%2C%20title%3A%20data.fields%5B%27System.Title%27%5D%2C%20author%3A%20authorName(data.fields%5B%27System.CreatedBy%27%5D)%2C%20description%20%7D%3B%0A%7D%0A%0Afunction%20linkTarget(raw%2C%20item%2C%20allowMail%20%3D%20false)%20%7B%0A%20%20if%20(!raw%20%7C%7C%20!raw.trim())%20return%20%27%27%3B%0A%20%20try%20%7B%0A%20%20%20%20const%20url%20%3D%20new%20URL(raw%2C%20%2F%5E_apis%5C%2F%2Fi.test(raw)%20%3F%20item.collection%20%3A%20item.url)%3B%0A%20%20%20%20if%20(url.username%20%7C%7C%20url.password)%20return%20%27%27%3B%0A%20%20%20%20return%20%5B%27http%3A%27%2C%20%27https%3A%27%5D.includes(url.protocol)%20%7C%7C%20(allowMail%20%26%26%20url.protocol%20%3D%3D%3D%20%27mailto%3A%27)%20%3F%20url.href%20%3A%20%27%27%3B%0A%20%20%7D%20catch%20%7B%20return%20%27%27%3B%20%7D%0A%7D%0A%0Aasync%20function%20exportOpenTask()%20%7B%0A%20%20try%20%7B%0A%20%20%20%20const%20item%20%3D%20await%20readTask(location.href)%3B%0A%20%20%20%20const%20content%20%3D%20document.createElement(%27template%27)%3B%0A%20%20%20%20content.innerHTML%20%3D%20item.description%3B%0A%20%20%20%20const%20images%20%3D%20%7B%7D%3B%0A%20%20%20%20const%20urls%20%3D%20new%20Set(Array.from(content.content.querySelectorAll(%27img%5Bsrc%5D%27)%2C%0A%20%20%20%20%20%20node%20%3D%3E%20linkTarget(node.getAttribute(%27src%27)%2C%20item)).filter(Boolean))%3B%0A%20%20%20%20for%20(const%20url%20of%20urls)%20%7B%0A%20%20%20%20%20%20try%20%7B%0A%20%20%20%20%20%20%20%20const%20blob%20%3D%20await%20(await%20azureGet(url)).blob()%3B%0A%20%20%20%20%20%20%20%20images%5Burl%5D%20%3D%20await%20new%20Promise((resolve%2C%20reject)%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20const%20reader%20%3D%20new%20FileReader()%3B%0A%20%20%20%20%20%20%20%20%20%20reader.onerror%20%3D%20reject%3B%0A%20%20%20%20%20%20%20%20%20%20reader.onload%20%3D%20()%20%3D%3E%20resolve(reader.result)%3B%0A%20%20%20%20%20%20%20%20%20%20reader.readAsDataURL(blob)%3B%0A%20%20%20%20%20%20%20%20%7D)%3B%0A%20%20%20%20%20%20%7D%20catch%20%7B%20%2F*%20Keep%20the%20original%20hyperlink%20if%20the%20image%20cannot%20be%20read.%20*%2F%20%7D%0A%20%20%20%20%7D%0A%20%20%20%20const%20file%20%3D%20new%20Blob(%5BJSON.stringify(%7B%20format%2C%20url%3A%20item.url%2C%20title%3A%20item.title%2C%20author%3A%20item.author%2C%20description%3A%20item.description%2C%20images%20%7D)%5D%2C%0A%20%20%20%20%20%20%7B%20type%3A%20%27application%2Fjson%27%20%7D)%3B%0A%20%20%20%20const%20handle%20%3D%20URL.createObjectURL(file)%3B%0A%20%20%20%20const%20download%20%3D%20document.createElement(%27a%27)%3B%0A%20%20%20%20download.href%20%3D%20handle%3B%0A%20%20%20%20download.download%20%3D%20%27Azure-%27%20%2B%20item.id%20%2B%20%27.azure-task.json%27%3B%0A%20%20%20%20document.body.appendChild(download)%3B%0A%20%20%20%20download.click()%3B%0A%20%20%20%20download.remove()%3B%0A%20%20%20%20setTimeout(()%20%3D%3E%20URL.revokeObjectURL(handle)%2C%2060000)%3B%0A%20%20%7D%20catch%20(error)%20%7B%20alert(%27%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%B2%20Figma%3A%20%27%20%2B%20error.message)%3B%20%7D%0A%7D%0A%0Aawait%20exportOpenTask()%3B%0A%7D)())" onclick="event.preventDefault();document.getElementById('tip').hidden=false">В Figma</a></p>
+<p id="tip" hidden>Зажмите ссылку и перетащите её наверх, на панель закладок.</p>
+<p>Откройте задачу на azure.da.lan и нажмите сохранённую закладку. Браузер скачает файл с именем автора, описанием и скриншотами. Перетащите его в окно Figazu.</p>
+</main></html>

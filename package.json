@@ -1,0 +1,12 @@
+{
+  "name": "figazu",
+  "private": true,
+  "scripts": {
+    "build": "node source/build.mjs",
+    "build:browsers": "node extension/tools/build-browsers.mjs",
+    "test:packages": "node --test extension/tests/signing.mjs"
+  },
+  "devDependencies": {
+    "@fluentui/tokens": "1.0.0-alpha.25"
+  }
+}

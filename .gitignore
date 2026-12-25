@@ -1,0 +1,14 @@
+node_modules/
+.local/
+.impeccable/
+/dist/
+/Перенесённые файлы.txt
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.azure-task.json
+.DS_Store
+Thumbs.db

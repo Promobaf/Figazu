@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figazu</title>
+<style>:root {
+  --colorNeutralBackground1: #ffffff;
+  --colorNeutralForeground1: #242424;
+  --fontSizeBase300: 14px;
+  --lineHeightBase300: 20px;
+  --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --fontSizeBase500: 20px;
+  --lineHeightBase500: 28px;
+  --fontWeightSemibold: 600;
+  --colorBrandBackground2Pressed: #96c6fa;
+  --colorBrandForeground2Pressed: #0a2e4a;
+  --colorNeutralBackground2: #fafafa;
+  --colorBrandBackground: #0f6cbd;
+  --colorNeutralForegroundOnBrand: #ffffff;
+  --borderRadiusXLarge: 8px;
+  --fontSizeBase200: 12px;
+  --colorNeutralForeground3: #616161;
+  --lineHeightBase200: 16px;
+  --colorNeutralStroke2: #e0e0e0;
+  --borderRadiusMedium: 4px;
+  --colorNeutralForeground2: #424242;
+  --fontWeightRegular: 400;
+  --colorBrandForegroundLinkHover: #0f548c;
+  --borderRadiusSmall: 2px;
+  --colorCompoundBrandStroke: #0f6cbd;
+  --colorNeutralStroke1: #d1d1d1;
+  --colorNeutralStrokeAccessible: #616161;
+  --colorBrandForeground1: #0f6cbd;
+  --colorNeutralStroke1Hover: #c7c7c7;
+  --colorNeutralStrokeAccessibleHover: #575757;
+  --colorStrokeFocus2: #000000;
+  --colorBrandBackgroundHover: #115ea3;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorNeutralBackground1Hover: #f5f5f5;
+  --colorNeutralForegroundDisabled: #bdbdbd;
+  --colorNeutralBackgroundDisabled: #f0f0f0;
+  --colorNeutralStrokeDisabled: #e0e0e0;
+  --fontSizeBase400: 16px;
+  --lineHeightBase400: 22px;
+  --colorBrandForegroundLink: #115ea3;
+  --colorStatusSuccessBorder1: #9fd89f;
+  --colorStatusSuccessBackground1: #f1faf1;
+  --colorStatusSuccessForeground1: #0e700e;
+  --colorStatusDangerBorder1: #eeacb2;
+  --colorStatusDangerBackground1: #fdf3f4;
+  --colorStatusDangerForeground2: #6e0811;
+  --fontSizeBase600: 24px;
+  --lineHeightBase600: 32px;
+}
+:root.figma-dark {
+  --colorNeutralBackground1: #292929;
+  --colorNeutralForeground1: #ffffff;
+  --fontSizeBase300: 14px;
+  --lineHeightBase300: 20px;
+  --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --fontSizeBase500: 20px;
+  --lineHeightBase500: 28px;
+  --fontWeightSemibold: 600;
+  --colorBrandBackground2Pressed: #061724;
+  --colorBrandForeground2Pressed: #ebf3fc;
+  --colorNeutralBackground2: #1f1f1f;
+  --colorBrandBackground: #115ea3;
+  --colorNeutralForegroundOnBrand: #ffffff;
+  --borderRadiusXLarge: 8px;
+  --fontSizeBase200: 12px;
+  --colorNeutralForeground3: #adadad;
+  --lineHeightBase200: 16px;
+  --colorNeutralStroke2: #525252;
+  --borderRadiusMedium: 4px;
+  --colorNeutralForeground2: #d6d6d6;
+  --fontWeightRegular: 400;
+  --colorBrandForegroundLinkHover: #62abf5;
+  --borderRadiusSmall: 2px;
+  --colorCompoundBrandStroke: #479ef5;
+  --colorNeutralStroke1: #666666;
+  --colorNeutralStrokeAccessible: #adadad;
+  --colorBrandForeground1: #479ef5;
+  --colorNeutralStroke1Hover: #757575;
+  --colorNeutralStrokeAccessibleHover: #bdbdbd;
+  --colorStrokeFocus2: #ffffff;
+  --colorBrandBackgroundHover: #0f6cbd;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorNeutralBackground1Hover: #3d3d3d;
+  --colorNeutralForegroundDisabled: #5c5c5c;
+  --colorNeutralBackgroundDisabled: #141414;
+  --colorNeutralStrokeDisabled: #424242;
+  --fontSizeBase400: 16px;
+  --lineHeightBase400: 22px;
+  --colorBrandForegroundLink: #479ef5;
+  --colorStatusSuccessBorder1: #107c10;
+  --colorStatusSuccessBackground1: #052505;
+  --colorStatusSuccessForeground1: #54b054;
+  --colorStatusDangerBorder1: #c50f1f;
+  --colorStatusDangerBackground1: #3b0509;
+  --colorStatusDangerForeground2: #eeacb2;
+  --fontSizeBase600: 24px;
+  --lineHeightBase600: 32px;
+}
+@media (prefers-color-scheme: dark) { :root:not(.figma-light) {
+  --colorNeutralBackground1: #292929;
+  --colorNeutralForeground1: #ffffff;
+  --fontSizeBase300: 14px;
+  --lineHeightBase300: 20px;
+  --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --fontSizeBase500: 20px;
+  --lineHeightBase500: 28px;
+  --fontWeightSemibold: 600;
+  --colorBrandBackground2Pressed: #061724;
+  --colorBrandForeground2Pressed: #ebf3fc;
+  --colorNeutralBackground2: #1f1f1f;
+  --colorBrandBackground: #115ea3;
+  --colorNeutralForegroundOnBrand: #ffffff;
+  --borderRadiusXLarge: 8px;
+  --fontSizeBase200: 12px;
+  --colorNeutralForeground3: #adadad;
+  --lineHeightBase200: 16px;
+  --colorNeutralStroke2: #525252;
+  --borderRadiusMedium: 4px;
+  --colorNeutralForeground2: #d6d6d6;
+  --fontWeightRegular: 400;
+  --colorBrandForegroundLinkHover: #62abf5;
+  --borderRadiusSmall: 2px;
+  --colorCompoundBrandStroke: #479ef5;
+  --colorNeutralStroke1: #666666;
+  --colorNeutralStrokeAccessible: #adadad;
+  --colorBrandForeground1: #479ef5;
+  --colorNeutralStroke1Hover: #757575;
+  --colorNeutralStrokeAccessibleHover: #bdbdbd;
+  --colorStrokeFocus2: #ffffff;
+  --colorBrandBackgroundHover: #0f6cbd;
+  --colorBrandBackgroundPressed: #0c3b5e;
+  --colorNeutralBackground1Hover: #3d3d3d;
+  --colorNeutralForegroundDisabled: #5c5c5c;
+  --colorNeutralBackgroundDisabled: #141414;
+  --colorNeutralStrokeDisabled: #424242;
+  --fontSizeBase400: 16px;
+  --lineHeightBase400: 22px;
+  --colorBrandForegroundLink: #479ef5;
+  --colorStatusSuccessBorder1: #107c10;
+  --colorStatusSuccessBackground1: #052505;
+  --colorStatusSuccessForeground1: #54b054;
+  --colorStatusDangerBorder1: #c50f1f;
+  --colorStatusDangerBackground1: #3b0509;
+  --colorStatusDangerForeground2: #eeacb2;
+  --fontSizeBase600: 24px;
+  --lineHeightBase600: 32px;
+} }
+* { box-sizing: border-box }
+html { color-scheme: light; scrollbar-gutter: auto }
+html.figma-dark { color-scheme: dark }
+@media (prefers-color-scheme: dark) { html:not(.figma-light) { color-scheme: dark } }
+body {
+  margin: 0; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);
+  font: var(--fontSizeBase300)/var(--lineHeightBase300) var(--fontFamilyBase);
+}
+h1 { margin: 0; font-size: var(--fontSizeBase500); line-height: var(--lineHeightBase500); font-weight: var(--fontWeightSemibold) }
+::selection { background: var(--colorBrandBackground2Pressed); color: var(--colorBrandForeground2Pressed) }
+.workspace { display: flex; align-items: center; gap: 12px; padding: 20px 24px 16px; background: var(--colorNeutralBackground2) }
+.board-mark {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center;
+  background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); border-radius: var(--borderRadiusXLarge);
+}
+.board-mark svg { display: block; width: 32px; height: 32px }
+#auth-toggle { margin-inline-start: auto; padding: 4px 8px; font-size: var(--fontSizeBase200) }
+#azure-auth { display: grid; gap: 10px; padding: 0 24px 16px; background: var(--colorNeutralBackground2) }
+#azure-auth .hint, #auth-status { margin: 0 }
+.address, .hint { color: var(--colorNeutralForeground3); font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200) }
+.hint { margin: 8px 0 }
+.modes { display: flex; align-items: stretch; gap: 20px; padding-inline: 24px; border-bottom: 1px solid var(--colorNeutralStroke2); background: var(--colorNeutralBackground2) }
+button, .file-button, .bookmark-action {
+  font: inherit; font-weight: var(--fontWeightSemibold); color: inherit; cursor: pointer;
+  border: 1px solid transparent; border-radius: var(--borderRadiusMedium); padding: 7px 14px;
+}
+.modes button { position: relative; padding: 8px 0 12px; background: transparent; color: var(--colorNeutralForeground2); font-weight: var(--fontWeightRegular) }
+.modes button:hover, summary:hover { color: var(--colorBrandForegroundLinkHover) }
+.modes button[aria-pressed="true"] { color: var(--colorNeutralForeground1); font-weight: var(--fontWeightSemibold) }
+.modes button[aria-pressed="true"]::after {
+  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  border-radius: var(--borderRadiusSmall); background: var(--colorCompoundBrandStroke);
+}
+#manual-panel, #auto-panel { padding: 20px 24px }
+form { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px }
+label { display: block; margin-bottom: 6px; color: var(--colorNeutralForeground1); font-weight: var(--fontWeightSemibold) }
+input, select, textarea {
+  width: 100%; min-width: 0; min-height: 36px; padding: 6px 10px; font: inherit; color: inherit;
+  background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium); caret-color: var(--colorBrandForeground1);
+}
+:is(input,textarea)::placeholder { color: var(--colorNeutralForeground3) }
+:is(input,select,textarea):hover { border-color: var(--colorNeutralStroke1Hover); border-bottom-color: var(--colorNeutralStrokeAccessibleHover) }
+:is(input,select,textarea):focus-visible { outline: 0; border-bottom-color: var(--colorCompoundBrandStroke); box-shadow: inset 0 -1px var(--colorCompoundBrandStroke) }
+:is(button,summary,.bookmark-action):focus-visible, .file-button:focus-within { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px }
+.primary, .bookmark-action { color: var(--colorNeutralForegroundOnBrand); background: var(--colorBrandBackground) }
+.primary:enabled:hover, .bookmark-action:hover { background: var(--colorBrandBackgroundHover) }
+.primary:enabled:active, .bookmark-action:active { background: var(--colorBrandBackgroundPressed) }
+.secondary, .file-button { background: var(--colorNeutralBackground1); border-color: var(--colorNeutralStroke1); color: var(--colorNeutralForeground1) }
+.secondary:enabled:hover, .file-button:hover { background: var(--colorNeutralBackground1Hover) }
+button:disabled { color: var(--colorNeutralForegroundDisabled); background: var(--colorNeutralBackgroundDisabled); cursor: default }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.actions { display: flex; gap: 8px; flex-wrap: wrap }
+.actions .primary { flex: 1 }
+#page-choice, #rule-choices { margin-top: 12px }
+#page-choice .actions, #review-pages { margin-top: 8px }
+#task-text { display: grid; gap: 12px; margin-top: 16px }
+#task-text textarea { display: block; resize: vertical }
+.task-author { margin-top: 4px; color: var(--colorNeutralForeground2); overflow-wrap: anywhere }
+.task-author:empty { display: none }
+.copy-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px }
+.copy-row label, #copy-status { margin: 0 }
+.copy-row button { padding: 3px 9px; font-size: var(--fontSizeBase200) }
+#browser { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--colorNeutralStroke2) }
+summary { cursor: pointer; width: fit-content; color: var(--colorNeutralForeground2); padding: 4px 0; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0;
+  transform: translateY(-1px) rotate(45deg); margin-inline: 2px 10px;
+}
+details[open] > summary::before { transform: translateY(-2px) rotate(135deg) }
+details details { margin-top: 4px }
+.file-button { position: relative; display: inline-flex; margin: 4px 0; align-items: center; padding: 5px 12px }
+.file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+.file-button:has(input:disabled) { color: var(--colorNeutralForegroundDisabled); border-color: var(--colorNeutralStrokeDisabled) }
+body.drag { outline: 2px dashed var(--colorCompoundBrandStroke); outline-offset: -4px }
+#rule-form .hint { margin: 0; text-wrap: pretty }
+#rule-conditions, #rule-preview { display: grid; gap: 14px }
+#auto-panel h2 { margin: 0; font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400) }
+.rule-summary { margin: 4px 0 0; overflow-wrap: anywhere; color: var(--colorNeutralForeground2) }
+.review-list { list-style: none; min-width: 0; padding: 0; margin: 0; border-top: 1px solid var(--colorNeutralStroke2) }
+.review-list:empty { display: none }
+.review-list li { padding: 6px 0; border-bottom: 1px solid var(--colorNeutralStroke2) }
+.review-list li > div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.review-list .task-author { margin: 0; font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200) }
+.check-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: var(--fontWeightRegular); cursor: pointer }
+.check-line input { flex: none; width: 16px; min-height: 0; height: 16px; margin: 2px 0 0; accent-color: var(--colorBrandBackground) }
+.check-line input:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px }
+.rule-note { margin: 0 0 12px }
+#rule-monitor .actions { margin-top: 16px }
+#rule-monitor .actions button { padding-inline: 10px; white-space: nowrap }
+#last-page { overflow-wrap: anywhere; margin: 10px 0 }
+#open-result { display: block; max-width: 100%; padding: 2px 0; text-align: left; background: transparent; border: 0; color: var(--colorBrandForegroundLink); overflow-wrap: anywhere }
+#open-result:hover { text-decoration: underline }
+output {
+  display: block; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground2); overflow-wrap: anywhere;
+}
+output[data-tone="success"] { border-color: var(--colorStatusSuccessBorder1); background: var(--colorStatusSuccessBackground1); color: var(--colorStatusSuccessForeground1) }
+output[data-tone="error"], output[data-error="true"] { border-color: var(--colorStatusDangerBorder1); background: var(--colorStatusDangerBackground1); color: var(--colorStatusDangerForeground2) }
+output:empty, [hidden] { display: none !important }
+@media (forced-colors: active) {
+  .modes button[aria-pressed="true"]::after { background: Highlight; forced-color-adjust: none }
+  :is(input,select,textarea):focus-visible { outline: 2px solid Highlight }
+}
+.guide { max-width: 38rem; margin: clamp(24px,10vh,96px) auto; padding-inline: 24px }
+.guide h1 { font-size: var(--fontSizeBase600); line-height: var(--lineHeightBase600) }
+.guide p { line-height: 1.5 }
+.bookmark-action { display: inline-block; text-decoration: none; cursor: grab }
+</style>
+<header class="workspace">
+  <span class="board-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.5 21H6.25C4.45507 21 3 19.5449 3 17.75V9.5H11.5V21ZM21 17.75C21 19.5449 19.5449 21 17.75 21H13V16H21V17.75ZM17.75 3C19.5449 3 21 4.45507 21 6.25V14.5H13V3H17.75ZM11.5 8H3V6.25C3 4.45507 4.45507 3 6.25 3H11.5V8Z" fill="currentColor"/>
+</svg>
+</span>
+  <div><h1>Figazu</h1><div id="collection" class="address"></div></div>
+  <button id="auth-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="azure-auth">Вход в Azure</button>
+</header>
+<section id="azure-auth" aria-labelledby="auth-toggle" hidden>
+  <p class="hint" id="auth-hint">Для серверов с входом по паролю (Basic). Данные используются до закрытия плагина.</p>
+  <div><label for="azure-user">Логин</label>
+    <input id="azure-user" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ДОМЕН\логин или имя@домен" required></div>
+  <div><label for="azure-password">Пароль</label>
+    <input id="azure-password" type="password" autocomplete="off" required></div>
+  <div class="actions"><button id="apply-auth" type="button" class="primary">Применить</button>
+    <button id="reset-auth" type="button" class="secondary">Использовать текущий вход</button></div>
+  <output id="auth-status" role="status"></output>
+</section>
+<nav class="modes" aria-label="Способ создания страниц">
+  <button type="button" id="manual-mode" aria-controls="manual-panel" aria-pressed="true">Импорт задачи</button>
+  <button type="button" id="auto-mode" aria-controls="auto-panel" aria-pressed="false">Автосоздание</button>
+</nav>
+<section id="manual-panel" aria-labelledby="manual-mode">
+<form id="form" onsubmit="return false">
+  <div><label for="url">Номер или ссылка на задачу Azure Boards</label>
+    <input id="url" type="text" placeholder="Например, 1012259" spellcheck="false" required autofocus></div>
+  <label class="check-line"><input type="checkbox" id="text-only">Только показать текст</label>
+  <button id="import" class="primary" type="button">Импортировать задачу</button>
+</form>
+<output id="status" role="status" aria-live="polite"></output>
+<div id="page-choice" hidden>
+  <label for="target-page">Страница Figma</label>
+  <select id="target-page"></select>
+  <div class="actions">
+    <button type="button" class="primary" id="use-page">Добавить на страницу</button>
+    <button type="button" class="secondary" id="new-page">Создать новую</button>
+    <button type="button" class="secondary" id="cancel-page">Отмена</button>
+  </div>
+</div>
+<section id="task-text" aria-label="Текст задачи" hidden>
+  <div>
+    <div class="copy-row"><label for="page-name">Название страницы</label>
+      <button class="secondary" type="button" id="copy-name" aria-label="Копировать название">Копировать</button></div>
+    <textarea id="page-name" rows="2" readonly></textarea>
+    <div id="task-author" class="task-author"></div>
+  </div>
+  <div>
+    <div class="copy-row"><label for="task-description">Описание задачи</label>
+      <button class="secondary" type="button" id="copy-description" aria-label="Копировать описание">Копировать</button></div>
+    <textarea id="task-description" rows="4" placeholder="Описание задачи пусто." readonly></textarea>
+  </div>
+  <output id="copy-status" role="status"></output>
+</section>
+<details id="browser"><summary>Перенести из открытой вкладки</summary>
+  <p><button id="open-json" type="button" class="secondary">Открыть JSON задачи в браузере</button></p>
+  <p class="hint">Сохраните открывшийся JSON (Ctrl+S) и выберите файл ниже. Вложения останутся ссылками.</p>
+  <label class="file-button" for="file">Выбрать файл задачи<input id="file" type="file" accept=".json,application/json"></label>
+  <details><summary>Перенести со встроенными изображениями</summary>
+    <p class="hint">Откройте bookmark.html из папки плагина. Перетащите «В Figma» на панель закладок браузера. На вкладке с задачей нажмите эту закладку и перетащите скачанный файл в Figazu.</p>
+  </details>
+</details>
+</section>
+<section id="auto-panel" aria-labelledby="auto-mode" hidden>
+ <div id="rule-editor">
+  <p id="edit-note" class="hint rule-note" hidden>До сохранения действуют прежние условия.</p>
+  <form id="rule-form">
+   <div id="rule-conditions">
+    <div><label for="rule-project">Проект Azure Boards</label>
+      <input id="rule-project" maxlength="128" placeholder="Название проекта" required></div>
+    <div><label for="rule-assignee">Кому назначена задача</label>
+      <select id="rule-assignee"><option value="me">Мне</option><option value="person">Другому человеку</option></select></div>
+    <div id="person-row" hidden><label for="rule-person">Имя или email в Azure</label>
+      <input id="rule-person" maxlength="256" disabled></div>
+    <div class="pair">
+      <div><label for="rule-type">Тип задачи</label><input id="rule-type" value="Task" maxlength="128" required></div>
+      <div><label for="rule-state">Статус</label><input id="rule-state" value="New" maxlength="128" required></div>
+    </div>
+    <p class="hint">Когда задача начнёт подходить под все условия, в этом файле появится страница с её описанием.</p>
+    <button type="button" class="primary" id="preview-rule" disabled>Проверить условия</button>
+   </div>
+   <div id="rule-preview" hidden>
+    <div><h2 tabindex="-1" id="preview-heading">Проверка условий</h2>
+      <p class="rule-summary" id="preview-conditions"></p></div>
+    <div id="preview-summary" role="status"></div>
+    <ul class="review-list" id="preview-list" aria-label="Примеры совпадений"></ul>
+    <label class="check-line"><input type="checkbox" id="include-existing">Создать страницы и для текущих совпадений</label>
+    <p class="hint" id="start-effect"></p>
+    <div class="actions">
+      <button type="button" class="secondary" id="back-fields">К условиям</button>
+      <button type="button" class="primary" id="save-rule">Включить правило</button>
+    </div>
+   </div>
+   <button type="button" class="secondary" id="cancel-edit" hidden>Отменить</button>
+  </form>
+  <output id="draft-status" role="status"></output>
+ </div>
+ <div id="rule-monitor" hidden>
+  <h2 id="rule-heading" tabindex="-1"></h2>
+  <p class="rule-summary" id="active-summary"></p>
+  <p class="hint" id="cadence">Проверка каждые 30 секунд, пока открыт плагин.</p>
+  <output id="rule-status" role="status" aria-live="polite"></output>
+  <div id="rule-choices" hidden>
+    <label for="review-task">Найдены страницы с номером задачи</label>
+    <select id="review-task"></select>
+    <button type="button" class="secondary" id="review-pages">Выбрать страницу</button>
+  </div>
+  <div id="last-page" hidden><span class="hint">Последняя созданная страница</span>
+    <button type="button" id="open-result"></button>
+    <div id="last-author" class="task-author"></div></div>
+  <div class="actions">
+    <button type="button" class="primary" id="check-now">Проверить сейчас</button>
+    <button type="button" class="secondary" id="edit-rule">Изменить</button>
+    <button type="button" class="secondary" id="stop-rule">Остановить</button>
+  </div>
+ </div>
+</section>
+<script>
+'use strict';
+const collection = 'https://azure.da.lan/Datagile/';
+
+function taskPageName(item) {
+  return item.id + ' - ' + item.title.trim();
+}
+
+function authorLabel(author) {
+  return author ? 'Автор — ' + author : '';
+}
+
+function workItemApiUrl(id) {
+  if (!Number.isSafeInteger(id) || id < 1) throw new Error('Некорректный номер задачи.');
+  return collection + '_apis/wit/workitems/' + id + '?fields=System.Title,System.Description,System.TeamProject,System.CreatedBy&api-version=5.0';
+}
+
+// Shared by the Figma UI and the bookmark running inside the Azure task tab.
+const format = 'azure-boards-figma/1';
+// The bookmark uses the browser session. Only the plugin UI can supply an explicit login.
+let azureSession = { authorization: '', rejected: false };
+let onAzureLoginRequired = () => {};
+
+function inCollection(url) {
+  const base = new URL(collection);
+  return !url.username && !url.password && url.origin === base.origin &&
+    url.pathname.toLowerCase().startsWith(base.pathname.toLowerCase());
+}
+
+function taskIdentity(raw) {
+  const number = typeof raw === 'string' && /^[#№]?\s*(\d+)$/.exec(raw.trim());
+  let url;
+  try { url = new URL(number ? collection + '_workitems/edit/' + number[1] : raw); }
+  catch { throw new Error('Введите номер задачи Azure Boards или вставьте её ссылку.'); }
+  if (!inCollection(url)) throw new Error('Выберите задачу из коллекции ' + collection);
+  const edit = /\/_workitems\/edit\/(\d+)\/?$/i.exec(url.pathname);
+  const board = /\/(?:_workitems|_boards|_backlogs)(?:\/|$)|\/web\/wi\.aspx$/i.test(url.pathname);
+  const param = name => Array.from(url.searchParams).find(([key]) => key.toLowerCase() === name)?.[1];
+  const rawId = edit ? edit[1] : board && (param('workitem') || param('id'));
+  const id = Number(rawId);
+  if (!/^\d+$/.test(rawId) || !Number.isSafeInteger(id) || id < 1) throw new Error('Откройте конкретную задачу и скопируйте её ссылку.');
+  return { id, key: collection.toLowerCase() + id, url: url.href, collection };
+}
+
+async function azureRequest(url, options = {}, expectJson = false) {
+  if (!inCollection(new URL(url))) throw new Error('Ресурс вне коллекции Azure DevOps.');
+  const session = azureSession;
+  const authError = message => Object.assign(new Error(message), { code: 'AZURE_LOGIN' });
+  if (session.rejected) {
+    const message = 'Введите логин и пароль заново или выберите текущий вход.';
+    onAzureLoginRequired(message, session.windowsOnly);
+    throw authError(message);
+  }
+  const headers = new Headers(options.headers);
+  if (session.authorization) headers.set('Authorization', session.authorization);
+  const response = await fetch(url, { ...options, headers, credentials: session.authorization ? 'omit' : 'include', redirect: 'error',
+    cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  if (session !== azureSession) throw new Error('Учётная запись изменилась. Повторите действие.');
+  const contentType = response.headers.get('content-type') || '';
+  if (response.status === 401 || (response.ok && expectJson && contentType.includes('text/html'))) {
+    const manual = !!session.authorization;
+    session.rejected = manual || session.rejected;
+    session.authorization = '';
+    const challenge = response.headers.get('WWW-Authenticate') || '';
+    const windowsOnly = /\b(Negotiate|NTLM)\b/i.test(challenge) && !/\bBasic\b/i.test(challenge);
+    session.windowsOnly = windowsOnly;
+    const message = windowsOnly ? 'Azure требует вход Windows. Используйте текущий корпоративный вход.' :
+      manual ? 'Azure не принял учётные данные. Проверьте логин, пароль и поддержку Basic на сервере.' : 'Azure запросил корпоративный вход.';
+    onAzureLoginRequired(message, windowsOnly);
+    throw authError(message);
+  }
+  if (!response.ok) throw new Error(response.status === 404 ? (options.method === 'POST' ? 'Проект Azure не найден.' : 'Задача или вложение не найдены.') :
+    response.status === 403 ? 'Недостаточно прав для чтения этого ресурса в Azure.' : 'Сервер Azure вернул HTTP ' + response.status + '.');
+  if (expectJson && !contentType.includes('application/json')) throw new Error('Azure вернул ответ в неожиданном формате.');
+  return response;
+}
+
+const azureGet = url => azureRequest(url);
+const azureJson = async (url, options) => (await azureRequest(url, options, true)).json();
+
+async function readTask(raw) {
+  const item = taskIdentity(raw);
+  return taskFromResponse(item, await azureJson(workItemApiUrl(item.id)));
+}
+
+// Azure returns either an identity object or a legacy "Name <account>" string.
+function authorName(identity) {
+  const value = typeof identity === 'string' ? identity :
+    [identity?.displayName, identity?.uniqueName].find(name => typeof name === 'string' && name.trim());
+  return value ? value.replace(/\s+<[^<>]+>\s*$/, '').trim() : '';
+}
+
+function taskFromResponse(item, data) {
+  if (data.id !== item.id) throw new Error('Номер задачи в ответе Azure не совпал с запрошенным.');
+  if (typeof data.fields?.['System.Title'] !== 'string') throw new Error('Azure вернул ответ без названия задачи.');
+  const description = data.fields['System.Description'] ?? '';
+  if (typeof description !== 'string') throw new Error('Некорректный формат описания задачи.');
+  const project = data.fields['System.TeamProject'];
+  if (typeof project === 'string' && project) item.url = collection + encodeURIComponent(project) + '/_workitems/edit/' + item.id;
+  return { ...item, title: data.fields['System.Title'], author: authorName(data.fields['System.CreatedBy']), description };
+}
+
+function linkTarget(raw, item, allowMail = false) {
+  if (!raw || !raw.trim()) return '';
+  try {
+    const url = new URL(raw, /^_apis\//i.test(raw) ? item.collection : item.url);
+    if (url.username || url.password) return '';
+    return ['http:', 'https:'].includes(url.protocol) || (allowMail && url.protocol === 'mailto:') ? url.href : '';
+  } catch { return ''; }
+}
+
+const field = id => document.getElementById(id);
+const workspace = new URL(collection);
+field('collection').textContent = [workspace.host, ...workspace.pathname.split('/').filter(Boolean).map(decodeURIComponent)].join(' / ');
+const send = message => parent.postMessage({ pluginMessage: message }, '*');
+let retryAfterLogin = null;
+function showAuth(open) {
+  field('azure-auth').hidden = !open;
+  field('auth-toggle').setAttribute('aria-expanded', String(open));
+  if (!open) field('azure-password').value = '';
+}
+field('auth-toggle').onclick = () => {
+  const open = field('azure-auth').hidden;
+  showAuth(open);
+  if (open) field('azure-user').focus();
+};
+onAzureLoginRequired = (message, windowsOnly) => {
+  field('auth-toggle').textContent = 'Вход в Azure';
+  for (const id of ['azure-user', 'azure-password', 'apply-auth']) field(id).disabled = !!windowsOnly;
+  field('auth-status').textContent = message;
+  field('auth-status').dataset.error = 'true';
+  showAuth(true);
+};
+function useAzureLogin(authorization) {
+  azureSession = { authorization, rejected: false };
+  field('auth-toggle').textContent = authorization ? 'Учётная запись' : 'Вход в Azure';
+  field('auth-status').textContent = authorization ? 'Данные применяются к запросам этого сеанса.' : 'Используется текущий корпоративный вход.';
+  field('auth-status').dataset.error = 'false';
+  for (const id of ['azure-user', 'azure-password', 'apply-auth']) field(id).disabled = false;
+  showAuth(false);
+  field('auth-toggle').focus();
+  const retry = retryAfterLogin;
+  retryAfterLogin = null;
+  if (preview) resetPreview();
+  if (savedRule?.enabled && !pausedByLimit) { cancelScan(); scan(); }
+  if (retry === 'draft' && !field('auto-panel').hidden && !field('rule-editor').hidden) checkDraft();
+  if (retry?.task && !field('manual-panel').hidden && field('url').value === retry.task) importTask();
+}
+function applyAzureLogin() {
+  const username = field('azure-user');
+  const password = field('azure-password');
+  const login = username.value.trim();
+  username.setCustomValidity(!login || login.includes(':') ? 'Введите логин без двоеточия.' : '');
+  if (!username.reportValidity() || !password.reportValidity()) return;
+  const bytes = new TextEncoder().encode(login + ':' + password.value);
+  useAzureLogin('Basic ' + btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')));
+}
+field('apply-auth').onclick = applyAzureLogin;
+field('azure-auth').onkeydown = e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.isComposing) { e.preventDefault(); field('apply-auth').click(); }
+  if (e.key === 'Escape') { showAuth(false); field('auth-toggle').focus(); }
+};
+field('reset-auth').onclick = () => { field('azure-user').value = ''; useAzureLogin(''); };
+function status(message, error = false, complete = false) {
+  field('status').textContent = message;
+  field('status').dataset.tone = error ? 'error' : complete ? 'success' : 'info';
+}
+
+function setTextOnly(checked) {
+  field('text-only').checked = checked;
+  field('import').textContent = checked ? 'Показать текст задачи' : 'Импортировать задачу';
+  if (retryAfterLogin?.task) retryAfterLogin = null;
+}
+field('text-only').onchange = e => setTextOnly(e.target.checked);
+
+async function copyField(id, confirmation) {
+  const input = field(id);
+  try {
+    await navigator.clipboard.writeText(input.value);
+  } catch {
+    input.focus();
+    input.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* Keep the text selected for keyboard copying. */ }
+    if (!copied) {
+      field('copy-status').textContent = 'Текст выделен. Нажмите Ctrl+C или ⌘C.';
+      return;
+    }
+  }
+  field('copy-status').textContent = confirmation;
+}
+field('copy-name').onclick = () => copyField('page-name', 'Название скопировано.');
+field('copy-description').onclick = () => copyField('task-description', 'Описание скопировано.');
+
+function autoLinks(text, style, item) {
+  if (style.href) return [{ ...style, text }];
+  const runs = [];
+  let end = 0;
+  for (const m of text.matchAll(/https?:\/\/[^\s<>"«»]+/gi)) {
+    let url = m[0].replace(/[.,;:!?…]+$/, '');
+    while (url.endsWith(')') && url.split(')').length > url.split('(').length) url = url.slice(0, -1);
+    const href = linkTarget(url, item);
+    if (!href) continue;
+    if (end < m.index) runs.push({ ...style, text: text.slice(end, m.index) });
+    runs.push({ ...style, text: url, href });
+    end = m.index + url.length;
+  }
+  if (end < text.length) runs.push({ ...style, text: text.slice(end) });
+  return runs;
+}
+
+function parseDescription(item) {
+  const template = document.createElement('template');
+  template.innerHTML = item.description || '';
+  return parseBlocks(template.content.childNodes, item, {}, template.content.childElementCount === 0);
+}
+
+function parseTable(table, item, style) {
+  const rows = [];
+  let columns = 0;
+  for (const section of [table.tHead, ...table.tBodies, table.tFoot]) {
+    if (!section || section.hidden) continue;
+    const group = Array.from(section.rows).filter(row => !row.hidden);
+    const occupiedUntil = [];
+    for (const [r, row] of group.entries()) {
+      const cells = [];
+      let column = 0;
+      for (const cell of row.cells) {
+        if (cell.hidden) continue;
+        const colSpan = cell.colSpan;
+        const rowSpan = Math.min(cell.rowSpan || group.length, group.length - r);
+        // Find a contiguous run of columns clear of earlier row spans.
+        for (let c = column; c < column + colSpan; c++) {
+          if (occupiedUntil[c] > r) column = c + 1;
+        }
+        const header = cell.tagName === 'TH' || section.tagName === 'THEAD';
+        cells.push({ column, colSpan, rowSpan, header, blocks: parseBlocks([cell], item, { ...style, bold: style.bold || header }) });
+        for (let c = column; c < column + colSpan; c++) occupiedUntil[c] = r + rowSpan;
+        column += colSpan;
+      }
+      columns = Math.max(columns, column);
+      rows.push(cells);
+    }
+  }
+  return { kind: 'table', rows, columns };
+}
+
+function parseBlocks(nodes, item, initialStyle, plain = false) {
+  const blocks = [];
+  let runs = [];
+  let kind = 'text', level = 0;
+  function flush() {
+    if (runs.some(run => run.text.trim())) blocks.push({ kind, level, runs });
+    runs = [];
+  }
+  function add(text, style) {
+    if (!text) return;
+    runs.push(...autoLinks(text, style, item));
+  }
+  function visit(node, style, list, pre) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      let text = node.nodeValue;
+      if (!pre) {
+        text = text.replace(/[\t\r\n ]+/g, ' ');
+        if (!runs.length || /\s$/.test(runs[runs.length - 1].text)) text = text.replace(/^ /, '');
+      }
+      add(text, style);
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    const tag = node.tagName;
+    if (['SCRIPT','STYLE','IFRAME','NOSCRIPT','TEMPLATE','OBJECT','SVG','HEAD'].includes(tag) || node.hidden) return;
+    const children = (s = style, l = list, p = pre) => { for (const child of node.childNodes) visit(child, s, l, p); };
+    if (tag === 'BR') { add('\n', style); return; }
+    if (tag === 'IMG') {
+      flush();
+      const src = node.getAttribute('src') || '';
+      blocks.push({ kind: 'image', url: linkTarget(src, item), alt: node.getAttribute('alt') || '', href: style.href,
+        data: /^data:image\/(?:png|jpeg|gif|webp|bmp);base64,/i.test(src) ? src : null });
+      return;
+    }
+    if (tag === 'A') {
+      const href = linkTarget(node.getAttribute('href'), item, true);
+      if (!node.textContent.trim() && !node.querySelector('img')) add(href, { ...style, href });
+      else children({ ...style, href });
+      return;
+    }
+    if (tag === 'UL' || tag === 'OL') {
+      flush();
+      children(style, { depth: list ? list.depth + 1 : 0, ordered: tag === 'OL', next: node.start || 1 });
+      flush();
+      return;
+    }
+    if (tag === 'LI') {
+      flush();
+      const prefix = list && list.ordered ? (node.hasAttribute('value') ? (list.next = node.value) : list.next) + '. ' : '• ';
+      if (list && list.ordered) list.next++;
+      add('    '.repeat(list ? list.depth : 0) + prefix, style);
+      // Azure can wrap the first line of a list item in its own paragraph.
+      for (const child of node.childNodes) {
+        if ((child.tagName === 'P' || child.tagName === 'DIV') && runs.length === 1) {
+          for (const inline of child.childNodes) visit(inline, style, list, pre);
+          flush();
+        } else visit(child, style, list, pre);
+      }
+      flush(); return;
+    }
+    if (tag === 'TABLE') {
+      flush();
+      if (node.caption) { visit(node.caption, style, list, pre); flush(); }
+      const table = parseTable(node, item, style);
+      if (table.columns) blocks.push(table);
+      return;
+    }
+    const heading = /^H[1-6]$/.test(tag);
+    const separate = heading || /^(P|DIV|PRE|BLOCKQUOTE|SECTION|ARTICLE|HR|FIGURE|FIGCAPTION|DT|DD)$/.test(tag);
+    const oldKind = kind, oldLevel = level;
+    if (separate) flush();
+    if (heading) { kind = 'heading'; level = Number(tag[1]); }
+    const css = node.style;
+    children({ ...style, bold: style.bold || ['B','STRONG'].includes(tag) || css.fontWeight === 'bold' || Number(css.fontWeight) >= 600,
+      italic: style.italic || ['I','EM'].includes(tag) || css.fontStyle === 'italic' }, list, pre || tag === 'PRE');
+    if (separate) { flush(); kind = oldKind; level = oldLevel; }
+  }
+  for (const node of nodes) visit(node, initialStyle, null, plain);
+  flush();
+  return blocks;
+}
+
+function descriptionText(blocks) {
+  return blocks.map(block => {
+    if (block.kind === 'table') return block.rows.map(row => {
+      const fields = Array(block.columns).fill('');
+      for (const cell of row) fields[cell.column] = descriptionText(cell.blocks).replace(/[\r\n\t]+/g, ' ');
+      return fields.join('\t');
+    }).join('\n');
+    if (block.kind === 'image') return [block.alt || 'Изображение', block.url || block.href].filter(Boolean).join(' — ');
+    let text = '';
+    for (let i = 0; i < block.runs.length; i++) {
+      const { href } = block.runs[i];
+      let label = block.runs[i].text;
+      while (href && block.runs[i + 1]?.href === href) label += block.runs[++i].text;
+      text += label;
+      if (href && label !== href) text += ' (' + href + ')';
+    }
+    return text.trimEnd();
+  }).join('\n');
+}
+
+function clearTaskText() {
+  field('task-text').hidden = true;
+  field('page-name').value = field('task-description').value = '';
+  field('task-author').textContent = '';
+  field('copy-status').textContent = '';
+}
+field('url').addEventListener('input', () => { clearTaskText(); status(''); });
+
+async function loadScreenshot(block, archive) {
+  let blob;
+  const data = block.data || (archive && Object.hasOwn(archive, block.url) && archive[block.url]);
+  if (typeof data === 'string' && /^data:[^,]*;base64,/i.test(data)) {
+    const bytes = Uint8Array.from(atob(data.slice(data.indexOf(',') + 1)), c => c.charCodeAt(0));
+    blob = new Blob([bytes], { type: data.slice(5, data.indexOf(';')) });
+  } else {
+    if (!block.url || archive) throw new Error('Нет изображения');
+    blob = await (await azureGet(block.url)).blob();
+  }
+  const bitmap = await createImageBitmap(blob);
+  try {
+    const scale = Math.min(1, 4096 / Math.max(bitmap.width, bitmap.height));
+    block.width = Math.max(1, Math.round(bitmap.width * scale));
+    block.height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = block.width;
+    canvas.height = block.height;
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, block.width, block.height);
+    const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    block.bytes = new Uint8Array(await png.arrayBuffer());
+  } finally { bitmap.close(); }
+}
+
+let importing = false;
+function busy(value) {
+  importing = value;
+  field('import').disabled = value;
+  field('open-json').disabled = value;
+  field('file').disabled = value;
+  field('url').disabled = value;
+  field('text-only').disabled = value;
+  field('review-pages').disabled = value;
+}
+
+async function choosePage(id, choices) {
+  const select = field('target-page');
+  const names = new Set(), duplicates = new Set();
+  for (const page of choices) {
+    if (names.has(page.name)) duplicates.add(page.name);
+    names.add(page.name);
+  }
+  select.replaceChildren(...choices.map(page => new Option(duplicates.has(page.name)
+    ? page.name + ' (стр. ' + page.position + ')' : page.name, page.id)));
+  status(choices.length === 1 ? 'Найдена страница с номером #' + id + '.' : 'Найдено страниц с номером #' + id + ': ' + choices.length + '.');
+  field('form').hidden = true;
+  field('page-choice').hidden = false;
+  select.focus();
+  const destination = await new Promise(resolve => {
+    field('use-page').onclick = () => resolve(select.value);
+    field('new-page').onclick = () => resolve('new');
+    field('cancel-page').onclick = () => resolve(null);
+  });
+  field('page-choice').hidden = true;
+  field('form').hidden = false;
+  return destination;
+}
+
+function* descriptionImages(blocks) {
+  for (const block of blocks) {
+    if (block.kind === 'image') yield block;
+    if (block.kind === 'table') {
+      for (const row of block.rows) for (const cell of row) yield* descriptionImages(cell.blocks);
+    }
+  }
+}
+
+async function prepareImport(item, blocks = parseDescription(item), archive, progress = () => {}) {
+  const images = Array.from(descriptionImages(blocks));
+  for (const [i, block] of images.entries()) {
+    progress('Готовим изображение ' + (i + 1) + ' из ' + images.length + '…');
+    try { await loadScreenshot(block, archive); } catch { /* Preserve the original hyperlink. */ }
+    delete block.data;
+  }
+  const { description, ...metadata } = item;
+  return { item: metadata, blocks };
+}
+
+async function importTask(file) {
+  if (importing) return;
+  retryAfterLogin = null;
+  showMode(false);
+  busy(true);
+  clearTaskText();
+  status(file ? 'Читаем файл…' : 'Загружаем задачу…');
+  let requestStarted = false;
+  try {
+    let item, archive;
+    if (file) {
+      let data;
+      try { data = JSON.parse((await file.text()).replace(/^\uFEFF/, '')); } catch { throw new Error('Выберите JSON задачи, сохранённый из Azure или через закладку «В Figma».'); }
+      if (data?.format === format && typeof data.title === 'string' && typeof data.description === 'string' &&
+          data.images && typeof data.images === 'object' && !Array.isArray(data.images)) {
+        item = { ...taskIdentity(data.url), title: data.title, author: authorName(data.author), description: data.description };
+        archive = data.images;
+      } else {
+        let apiUrl;
+        try { apiUrl = new URL(data?.url); } catch { /* The file must identify its Azure work item. */ }
+        const match = apiUrl && inCollection(apiUrl) && /\/_apis\/wit\/workitems\/(\d+)\/?$/i.exec(apiUrl.pathname);
+        if (!match) throw new Error('Выберите JSON одной задачи из коллекции Datagile.');
+        item = taskFromResponse(taskIdentity(match[1]), data);
+        archive = {};
+      }
+      field('url').value = item.url;
+    } else {
+      const identity = taskIdentity(field('url').value.trim());
+      requestStarted = true;
+      item = await readTask(identity.url);
+      requestStarted = false;
+    }
+    const blocks = parseDescription(item);
+    field('page-name').value = taskPageName(item);
+    field('task-author').textContent = authorLabel(item.author);
+    field('task-description').value = descriptionText(blocks);
+    field('copy-description').disabled = !field('task-description').value.trim();
+    field('task-text').hidden = false;
+    if (field('text-only').checked) {
+      field('browser').open = false;
+      status('Текст задачи готов.', false, true);
+      return;
+    }
+    const prepared = await prepareImport(item, blocks, archive, status);
+    let destination;
+    while (true) {
+      status('Собираем фрейм…');
+      const result = await requestHost('import', { ...prepared, destination });
+      if (!result.choices) {
+        status(result.message, false, true);
+        field('browser').open = false;
+        removeReviewedTask(item.id);
+        break;
+      }
+      destination = await choosePage(item.id, result.choices);
+      if (!destination) {
+        status('Импорт отменён.');
+        break;
+      }
+    }
+  } catch (error) {
+    let message = error.message;
+    if (requestStarted && error.code === 'AZURE_LOGIN') {
+      retryAfterLogin = { task: field('url').value };
+    } else if (requestStarted && (error instanceof TypeError || error.name === 'TimeoutError')) {
+      field('browser').open = true;
+      message = 'Figma не смогла подключиться к Azure. Если задача открывается в браузере, перенесите её через JSON.';
+    }
+    status(message, true);
+  } finally {
+    busy(false);
+    if (!field('manual-panel').hidden) field('url').focus();
+  }
+}
+function importLink() {
+  if (field('url').reportValidity()) importTask();
+}
+field('import').addEventListener('click', importLink);
+field('open-json').onclick = async () => {
+  const input = field('url');
+  if (!input.reportValidity()) return;
+  try { await requestHost('open-task-json', { id: taskIdentity(input.value.trim()).id }); }
+  catch (error) { status(error.message, true); }
+};
+field('url').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); importLink(); }
+});
+field('file').addEventListener('change', e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) importTask(file);
+});
+document.addEventListener('dragover', e => {
+  if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); document.body.classList.add('drag'); }
+});
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  document.body.classList.remove('drag');
+  if (e.dataTransfer.files[0]) importTask(e.dataTransfer.files[0]);
+});
+new ResizeObserver(() => send({ type: 'resize', height: document.body.getBoundingClientRect().height })).observe(document.body);
+const POLL_MS = 30000;
+const PAGE_SIZE = 200;
+let savedRule = null;
+let activeRuleVersion = 0;
+let scanGeneration = 0;
+let nextScan;
+let draftGeneration = 0;
+let preview = null;
+let saving = false;
+let pausedByLimit = false;
+let pausedForLogin = false;
+let requestId = 0;
+const replies = new Map();
+
+function requestHost(type, values = {}) {
+  return new Promise((resolve, reject) => {
+    replies.set(++requestId, { resolve, reject });
+    send({ type, ...values, requestId });
+  });
+}
+
+window.addEventListener('message', e => {
+  if (e.source !== parent) return;
+  const msg = e.data?.pluginMessage;
+  if (msg?.type !== 'rule-reply') return;
+  const waiting = replies.get(msg.requestId);
+  if (!waiting) return;
+  replies.delete(msg.requestId);
+  if (msg.error) waiting.reject(Object.assign(new Error(msg.error), { code: msg.code }));
+  else waiting.resolve(msg.value);
+});
+
+function showMode(auto) {
+  field('manual-panel').hidden = auto;
+  field('auto-panel').hidden = !auto;
+  field('manual-mode').setAttribute('aria-pressed', String(!auto));
+  field('auto-mode').setAttribute('aria-pressed', String(auto));
+  if (auto && !field('rule-project').value && field('url').value) {
+    try {
+      const task = taskIdentity(field('url').value);
+      const path = new URL(task.url).pathname.slice(new URL(collection).pathname.length);
+      const project = path.split('/')[0];
+      if (project && !project.startsWith('_')) field('rule-project').value = decodeURIComponent(project);
+    } catch { /* A partial manual URL need not identify a project yet. */ }
+  }
+}
+field('manual-mode').onclick = () => showMode(false);
+field('auto-mode').onclick = () => showMode(true);
+
+function report(id, message, error = false) {
+  const output = field(id);
+  output.textContent = message;
+  output.dataset.error = String(error);
+}
+
+function togglePerson() {
+  const named = field('rule-assignee').value === 'person';
+  field('person-row').hidden = !named;
+  field('rule-person').disabled = !named;
+  field('rule-person').required = named;
+}
+field('rule-assignee').onchange = togglePerson;
+
+function literal(value) {
+  // WIQL accepts either delimiter. Keep the entire value inside one literal.
+  const quote = value.includes("'") ? '"' : "'";
+  if (!value || value.includes(quote) || /[\x00-\x1f]/.test(value)) {
+    throw new Error('Заполните условия правила. В одном значении можно использовать только один вид кавычек.');
+  }
+  return quote + value + quote;
+}
+
+function readRule() {
+  const rule = { enabled: true, project: field('rule-project').value.trim(), assignee: field('rule-assignee').value,
+    person: field('rule-assignee').value === 'person' ? field('rule-person').value.trim() : '',
+    type: field('rule-type').value.trim(), state: field('rule-state').value.trim() };
+  if (!rule.project || /[\\/]/.test(rule.project) || /^\.{1,2}$/.test(rule.project)) {
+    throw new Error('Укажите название проекта Azure, например GIS BIOM.');
+  }
+  queryFor(rule, 0);
+  return rule;
+}
+
+function queryFor(rule, afterId) {
+  const who = rule.assignee === 'me' ? '@Me' : literal(rule.person);
+  return 'SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project' +
+    ' AND [System.AssignedTo] = ' + who + ' AND [System.WorkItemType] = ' + literal(rule.type) +
+    ' AND [System.State] = ' + literal(rule.state) + ' AND [System.Id] > ' + afterId + ' ORDER BY [System.Id] ASC';
+}
+
+async function matchingIds(rule, projectUrl, afterId) {
+  const { workItems } = await azureJson(projectUrl + '_apis/wit/wiql?api-version=5.0&$top=' + PAGE_SIZE, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: queryFor(rule, afterId) })
+  });
+  if (!Array.isArray(workItems)) throw new Error('Azure вернул ответ без списка задач.');
+  const ids = workItems.map(item => item.id);
+  if (!ids.every((id, i) => Number.isSafeInteger(id) && id > (i ? ids[i - 1] : afterId))) {
+    throw new Error('Azure вернул некорректный список задач.');
+  }
+  return ids;
+}
+
+function scanError(error) {
+  return error instanceof TypeError || error.name === 'TimeoutError'
+    ? 'Нет соединения с Azure. Проверьте VPN и доступ к Azure из Figma.' : error.message;
+}
+
+// Gather a complete snapshot before changing the baseline or writing any pages.
+async function snapshot(rule, current) {
+  const projectUrl = collection + encodeURIComponent(rule.project) + '/';
+  const ids = [], pending = [], choices = [];
+  let cursor = 0;
+  while (current()) {
+    const batch = await matchingIds(rule, projectUrl, cursor);
+    if (!current()) return null;
+    if (batch.length) {
+      const tasks = batch.map(id => ({ id, key: collection.toLowerCase() + id }));
+      const states = await requestHost('task-statuses', { tasks });
+      if (!current()) return null;
+      ids.push(...batch);
+      pending.push(...batch.filter((id, i) => states[i] !== 'imported'));
+      choices.push(...batch.filter((id, i) => states[i] === 'choose'));
+    }
+    if (batch.length < PAGE_SIZE) return { ids, pending, choices, projectUrl };
+    cursor = batch[batch.length - 1];
+  }
+  return null;
+}
+
+async function exampleTasks(ids) {
+  if (!ids.length) return [];
+  const data = await azureJson(collection + '_apis/wit/workitems?ids=' + ids.join(',') +
+    '&fields=System.Title,System.CreatedBy&errorPolicy=Omit&api-version=5.0');
+  if (!Array.isArray(data.value)) throw new Error('Azure вернул ответ без списка задач.');
+  const fields = new Map(data.value.map(item => [item.id, item.fields]));
+  return ids.map(id => ({ id, title: fields.get(id)?.['System.Title'], author: authorName(fields.get(id)?.['System.CreatedBy']) }));
+}
+
+function summary(rule) {
+  return [rule.project, rule.assignee === 'me' ? 'Назначено мне' : rule.person, rule.type, rule.state].join(' · ');
+}
+
+function lastPage(rule) {
+  const page = rule.lastPage;
+  field('last-page').hidden = !page?.id;
+  field('open-result').textContent = page?.id ? taskPageName(page) : '';
+  field('last-author').textContent = authorLabel(page?.author);
+}
+
+function monitorState() {
+  field('rule-heading').textContent = !savedRule.enabled ? 'Правило остановлено' : pausedByLimit ? 'Достигнут лимит страниц' : pausedForLogin ? 'Требуется вход в Azure' : 'Правило включено';
+  field('cadence').hidden = !savedRule.enabled || pausedByLimit || pausedForLogin;
+}
+
+function showMonitor() {
+  field('rule-editor').hidden = true;
+  field('rule-monitor').hidden = false;
+  monitorState();
+  field('active-summary').textContent = summary(savedRule);
+  field('edit-rule').textContent = savedRule.enabled ? 'Изменить' : 'Настроить и включить';
+  field('edit-rule').className = savedRule.enabled ? 'secondary' : 'primary';
+  field('check-now').hidden = field('stop-rule').hidden = !savedRule.enabled;
+  lastPage(savedRule);
+}
+
+function resetPreview() {
+  draftGeneration++;
+  preview = null;
+  field('rule-preview').hidden = true;
+  field('rule-conditions').hidden = false;
+  field('preview-rule').disabled = false;
+  field('include-existing').checked = false;
+  report('draft-status', '');
+}
+
+function editRule() {
+  resetPreview();
+  if (savedRule) {
+    for (const key of ['project', 'assignee', 'person', 'type', 'state']) field('rule-' + key).value = savedRule[key] || '';
+  }
+  togglePerson();
+  field('rule-editor').hidden = false;
+  field('rule-monitor').hidden = true;
+  field('edit-note').hidden = !savedRule?.enabled;
+  field('cancel-edit').hidden = !savedRule;
+}
+
+function describeStart() {
+  const effect = field('include-existing').checked
+    ? 'По текущей проверке к созданию: ' + preview.matches.pending.length + '.'
+    : 'Страницы появятся только для новых совпадений.';
+  field('start-effect').textContent = effect + ' Проверка каждые 30 секунд, пока открыт плагин.';
+  field('save-rule').textContent = savedRule?.enabled ? 'Применить условия' : 'Включить правило';
+}
+
+async function checkDraft() {
+  if (field('preview-rule').disabled || !field('rule-form').reportValidity()) return;
+  retryAfterLogin = null;
+  const gen = ++draftGeneration;
+  const current = () => gen === draftGeneration;
+  field('preview-rule').disabled = true;
+  report('draft-status', 'Ищем совпадения в Azure…');
+  try {
+    const rule = readRule();
+    const matches = await snapshot(rule, current);
+    if (!matches) return;
+    const ids = (matches.pending.length ? matches.pending : matches.ids).slice(-3).reverse();
+    let examples;
+    try { examples = await exampleTasks(ids); }
+    catch (error) {
+      if (error.code === 'AZURE_LOGIN') throw error;
+      examples = ids.map(id => ({ id }));
+    }
+    if (!current()) return;
+    preview = { rule, matches };
+    field('preview-conditions').textContent = summary(rule);
+    field('preview-summary').textContent = matches.ids.length
+      ? 'Подходящих задач: ' + matches.ids.length + '. Уже импортировано: ' + (matches.ids.length - matches.pending.length) + '.'
+      : 'Сейчас совпадений нет. Правило можно включить для будущих задач.';
+    const list = field('preview-list');
+    list.replaceChildren();
+    for (const { id, title, author } of examples) {
+      const li = document.createElement('li');
+      const name = document.createElement('div');
+      name.textContent = name.title = '#' + id + (title ? ' — ' + title : '');
+      li.append(name);
+      if (author) {
+        const byline = document.createElement('div');
+        byline.className = 'task-author';
+        byline.textContent = byline.title = authorLabel(author);
+        li.append(byline);
+      }
+      list.appendChild(li);
+    }
+    field('rule-conditions').hidden = true;
+    field('rule-preview').hidden = false;
+    describeStart();
+    report('draft-status', '');
+    field('preview-heading').focus();
+  } catch (error) {
+    if (current()) {
+      if (error.code === 'AZURE_LOGIN') retryAfterLogin = 'draft';
+      report('draft-status', scanError(error), true);
+    }
+  } finally {
+    if (current()) field('preview-rule').disabled = false;
+  }
+}
+
+function cancelScan() {
+  clearTimeout(nextScan);
+  scanGeneration++;
+  showReviewTasks([]);
+}
+
+function showReviewTasks(ids) {
+  const select = field('review-task');
+  const previous = select.value;
+  select.replaceChildren(...ids.map(id => new Option('#' + id, String(id))));
+  if (ids.includes(Number(previous))) select.value = previous;
+  field('rule-choices').hidden = !ids.length;
+}
+
+function removeReviewedTask(id) {
+  const select = field('review-task');
+  for (const option of select.options) {
+    if (option.value === String(id)) { option.remove(); break; }
+  }
+  field('rule-choices').hidden = !select.length;
+}
+
+field('review-pages').onclick = () => {
+  setTextOnly(false);
+  field('url').value = field('review-task').value;
+  importTask();
+};
+
+async function checkpoint(rule, version, changes) {
+  await requestHost('rule-progress', { ruleVersion: version, progress: changes });
+  Object.assign(rule, changes);
+}
+
+async function scan(initial) {
+  clearTimeout(nextScan);
+  const rule = savedRule, version = activeRuleVersion, gen = ++scanGeneration;
+  const current = () => gen === scanGeneration;
+  let blocked = false, created = 0, failed = 0, firstError = '';
+  field('check-now').disabled = true;
+  pausedByLimit = false;
+  pausedForLogin = false;
+  monitorState();
+  report('rule-status', 'Проверяем задачи…');
+  try {
+    const matches = initial || await snapshot(rule, current);
+    if (!matches || !current()) return;
+    const pending = new Set(matches.pending);
+    const baseline = rule.ignoredIds || [];
+    const remaining = baseline.filter(id => pending.has(id));
+    if (remaining.length !== baseline.length) {
+      await checkpoint(rule, version, { ignoredIds: remaining });
+      if (!current()) return;
+    }
+    for (const id of remaining) pending.delete(id);
+    const choices = matches.choices.filter(id => pending.has(id));
+    showReviewTasks(choices);
+    for (const id of choices) pending.delete(id);
+    for (const id of pending) {
+      if (!current()) return;
+      try {
+        report('rule-status', 'Готовим страницу для задачи #' + id + '…');
+        const item = await readTask(matches.projectUrl + '_workitems/edit/' + id);
+        if (!current()) return;
+        const prepared = await prepareImport(item);
+        if (!current()) return;
+        const result = await requestHost('auto-import', { ...prepared, ruleVersion: version });
+        if (!current()) return;
+        if (result.choices) {
+          const select = field('review-task');
+          select.add(new Option('#' + id, String(id)));
+          field('rule-choices').hidden = false;
+        } else if (!result.skipped) {
+          created++;
+          await checkpoint(rule, version, { lastPage: { id, title: item.title, author: item.author } });
+          if (current()) lastPage(rule);
+        }
+      } catch (error) {
+        if (error.code === 'PAGE_LIMIT') { blocked = true; throw error; }
+        if (error.code === 'AZURE_LOGIN') throw error;
+        failed++;
+        if (!firstError) firstError = '#' + id + ' — ' + scanError(error);
+      }
+    }
+    if (current()) {
+      const time = new Date().toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
+      const result = 'Подходящих задач: ' + matches.ids.length + '. Создано страниц: ' + created + '.';
+      report('rule-status', 'Проверено в ' + time + '. ' + result + (failed ? ' Ошибок: ' + failed + '. ' + firstError : ''), !!failed);
+    }
+  } catch (error) {
+    if (current()) {
+      pausedByLimit = blocked;
+      pausedForLogin = error.code === 'AZURE_LOGIN';
+      monitorState();
+      report('rule-status', blocked ? 'Достигнут лимит страниц Figma. Освободите страницу и нажмите «Проверить сейчас».' :
+        scanError(error) + (pausedForLogin ? ' Проверка приостановлена до входа.' : ' Повторим через 30 секунд.'), true);
+    }
+  } finally {
+    if (current()) {
+      field('check-now').disabled = false;
+      if (!blocked && !pausedForLogin) nextScan = setTimeout(() => scan(), POLL_MS);
+    }
+  }
+}
+
+function lockSave(locked) {
+  saving = locked;
+  for (const id of ['save-rule', 'back-fields', 'cancel-edit', 'include-existing', 'stop-rule', 'edit-rule']) field(id).disabled = locked;
+}
+
+// Keep the working rule running until its replacement has connected to Azure and been saved.
+async function activate() {
+  if (saving || !preview) return;
+  lockSave(true);
+  report('draft-status', 'Проверяем задачи перед включением…');
+  try {
+    const rule = { ...preview.rule };
+    const matches = await snapshot(rule, () => true);
+    rule.ignoredIds = field('include-existing').checked ? [] : matches.pending;
+    if (savedRule?.lastPage) rule.lastPage = savedRule.lastPage;
+    const { version } = await requestHost('set-rule', { rule });
+    cancelScan();
+    savedRule = rule;
+    activeRuleVersion = version;
+    showMonitor();
+    field('rule-heading').focus();
+    scan(matches);
+  } catch (error) { report('draft-status', scanError(error), true); }
+  finally { lockSave(false); }
+}
+
+async function stopRule() {
+  if (saving) return;
+  lockSave(true);
+  cancelScan();
+  field('check-now').disabled = true;
+  try {
+    const rule = { ...savedRule, enabled: false };
+    const { version } = await requestHost('set-rule', { rule });
+    savedRule = rule;
+    activeRuleVersion = version;
+    showMonitor();
+    report('rule-status', '');
+    field('edit-rule').focus();
+  } catch (error) {
+    report('rule-status', error.message, true);
+    nextScan = setTimeout(() => scan(), POLL_MS);
+  } finally {
+    lockSave(false);
+    field('check-now').disabled = false;
+  }
+}
+
+field('preview-rule').onclick = checkDraft;
+field('rule-conditions').oninput = resetPreview;
+field('include-existing').onchange = describeStart;
+field('back-fields').onclick = () => { resetPreview(); field('rule-project').focus(); };
+field('save-rule').onclick = activate;
+field('check-now').onclick = () => scan();
+field('edit-rule').onclick = () => { editRule(); field('rule-project').focus(); };
+field('cancel-edit').onclick = () => { resetPreview(); showMonitor(); field('edit-rule').focus(); };
+field('stop-rule').onclick = stopRule;
+field('open-result').onclick = async () => {
+  try { await requestHost('open-result', { key: collection.toLowerCase() + savedRule.lastPage.id }); }
+  catch (error) { report('rule-status', error.message, true); }
+};
+field('rule-form').onkeydown = e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && !e.isComposing) {
+    e.preventDefault();
+    checkDraft();
+  }
+};
+
+async function restoreRule() {
+  try {
+    const { rule, version } = await requestHost('get-rule');
+    savedRule = rule || null;
+    activeRuleVersion = version;
+    if (rule) {
+      showMonitor();
+      if (rule.enabled) {
+        showMode(true);
+        scan();
+      }
+    } else editRule();
+  } catch (error) {
+    editRule();
+    report('draft-status', error.message, true);
+  }
+}
+restoreRule();
+
+</script>
+</html>

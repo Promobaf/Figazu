@@ -1,0 +1,12 @@
+{
+  "name": "Figazu",
+  "id": "azure-boards-to-figma-local",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "code.js",
+  "ui": "ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://azure.da.lan"]
+  }
+}

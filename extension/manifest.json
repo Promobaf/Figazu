@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Figazu — из Azure Boards и Confluence в Figma",
+  "description": "Переносит задачу Azure Boards, страницу Confluence или выделенный фрагмент в Figma Design с текстом, таблицами и ссылками.",
+  "version": "1.4.1",
+  "permissions": ["activeTab", "clipboardWrite", "clipboardRead", "scripting"],
+  "host_permissions": ["https://www.figma.com/*"],
+  "background": { "service_worker": "send.js" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "Figazu", "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": ["https://azure.da.lan/*"],
+    "js": ["rich-text.js", "azure.js", "source.js"]
+  }]
+}
